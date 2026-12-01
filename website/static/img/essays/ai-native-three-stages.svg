@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8a97b2"/>
+    </marker>
+    <symbol id="robot" viewBox="0 0 60 60">
+      <line x1="30" y1="5" x2="30" y2="13" stroke="#0d1730" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="5" r="4" fill="#f0a157"/>
+      <rect x="9" y="13" width="42" height="30" rx="9"/>
+      <circle cx="22" cy="27" r="5" fill="#fff"/>
+      <circle cx="38" cy="27" r="5" fill="#fff"/>
+      <circle cx="23" cy="28" r="2.4" fill="#0d1730"/>
+      <circle cx="39" cy="28" r="2.4" fill="#0d1730"/>
+      <path d="M24 36 Q30 40 36 36" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <rect x="17" y="45" width="26" height="14" rx="5"/>
+    </symbol>
+    <symbol id="person" viewBox="0 0 60 60">
+      <circle cx="30" cy="17" r="11"/>
+      <path d="M8 59 C8 36 52 36 52 59 Z"/>
+    </symbol>
+  </defs>
+
+  <rect width="1200" height="500" fill="#fbfcfe"/>
+  <text x="600" y="50" text-anchor="middle" font-size="32" font-weight="700" fill="#0d1730">A structure for now, not forever</text>
+
+  <!-- Panels -->
+  <rect x="40" y="85" width="345" height="335" rx="20" fill="#fff" stroke="#e1e8f3" stroke-width="2"/>
+  <rect x="427" y="85" width="345" height="335" rx="20" fill="#fff" stroke="#e1e8f3" stroke-width="2"/>
+  <rect x="814" y="85" width="345" height="335" rx="20" fill="#fff" stroke="#e1e8f3" stroke-width="2"/>
+
+  <!-- Chevrons -->
+  <path d="M392 252 H420" stroke="#8a97b2" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M779 252 H807" stroke="#8a97b2" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- Now -->
+  <rect x="66" y="108" width="74" height="30" rx="15" fill="#f0a157"/>
+  <text x="103" y="129" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" letter-spacing="1">NOW</text>
+  <text x="212" y="176" text-anchor="middle" font-size="23" font-weight="700" fill="#0d1730">Humans orchestrate AI</text>
+  <use href="#person" x="80" y="215" width="70" height="70" fill="#f0a157"/>
+  <use href="#person" x="80" y="300" width="58" height="58" fill="#4f8ff7"/>
+  <path d="M155 255 L236 222 M155 262 L236 268 M155 269 L236 314" stroke="#c9d5ea" stroke-width="3" stroke-dasharray="6 6"/>
+  <path d="M143 330 L236 316" stroke="#c9d5ea" stroke-width="3" stroke-dasharray="6 6"/>
+  <use href="#robot" x="244" y="198" width="44" height="44" fill="#4f8ff7"/>
+  <use href="#robot" x="244" y="246" width="44" height="44" fill="#4f8ff7"/>
+  <use href="#robot" x="244" y="294" width="44" height="44" fill="#4f8ff7"/>
+  <use href="#robot" x="300" y="222" width="44" height="44" fill="#4f8ff7"/>
+  <use href="#robot" x="300" y="270" width="44" height="44" fill="#4f8ff7"/>
+  <text x="212" y="392" text-anchor="middle" font-size="17" fill="#46557a">business lead + orchestrator direct agents</text>
+
+  <!-- Next -->
+  <rect x="453" y="108" width="80" height="30" rx="15" fill="#4f8ff7"/>
+  <text x="493" y="129" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" letter-spacing="1">NEXT</text>
+  <text x="599" y="176" text-anchor="middle" font-size="23" font-weight="700" fill="#0d1730">AI orchestrates AI</text>
+  <use href="#person" x="462" y="240" width="56" height="56" fill="#f0a157"/>
+  <path d="M520 268 L548 268" stroke="#c9d5ea" stroke-width="3" stroke-dasharray="6 6"/>
+  <use href="#robot" x="550" y="226" width="84" height="84" fill="#2a5a9e"/>
+  <path d="M636 262 L668 222 M636 268 L668 264 M636 274 L668 306" stroke="#c9d5ea" stroke-width="3" stroke-dasharray="6 6"/>
+  <use href="#robot" x="672" y="198" width="42" height="42" fill="#4f8ff7"/>
+  <use href="#robot" x="672" y="246" width="42" height="42" fill="#4f8ff7"/>
+  <use href="#robot" x="672" y="294" width="42" height="42" fill="#4f8ff7"/>
+  <use href="#robot" x="722" y="222" width="42" height="42" fill="#4f8ff7"/>
+  <use href="#robot" x="722" y="270" width="42" height="42" fill="#4f8ff7"/>
+  <text x="599" y="392" text-anchor="middle" font-size="17" fill="#46557a">people aim; the system builds and runs</text>
+
+  <!-- Later -->
+  <rect x="840" y="108" width="88" height="30" rx="15" fill="#8b6fd6"/>
+  <text x="884" y="129" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" letter-spacing="1">LATER</text>
+  <text x="986" y="176" text-anchor="middle" font-size="23" font-weight="700" fill="#0d1730">Software as a utility</text>
+  <!-- wall outlet -->
+  <rect x="936" y="205" width="100" height="140" rx="18" fill="#eef1f6" stroke="#8a97b2" stroke-width="3"/>
+  <rect x="961" y="232" width="50" height="34" rx="10" fill="#fff" stroke="#8a97b2" stroke-width="2"/>
+  <rect x="974" y="242" width="6" height="14" rx="2" fill="#0d1730"/>
+  <rect x="992" y="242" width="6" height="14" rx="2" fill="#0d1730"/>
+  <rect x="961" y="284" width="50" height="34" rx="10" fill="#fff" stroke="#8a97b2" stroke-width="2"/>
+  <rect x="974" y="294" width="6" height="14" rx="2" fill="#0d1730"/>
+  <rect x="992" y="294" width="6" height="14" rx="2" fill="#0d1730"/>
+  <path d="M1050 250 l14 -10 l-6 18 l16 -8" fill="none" stroke="#f0a157" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M922 300 l-14 -10 l6 18 l-16 -8" fill="none" stroke="#f0a157" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="986" y="392" text-anchor="middle" font-size="17" fill="#46557a">built and retired on demand, like power</text>
+
+  <text x="600" y="470" text-anchor="middle" font-size="22" fill="#0d1730"><tspan font-weight="700">What lasts:</tspan> deciding what's worth doing, guarding the boundary, and answering for it.</text>
+</svg>

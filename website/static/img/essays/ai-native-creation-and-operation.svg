@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0d1730"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#c97a2b"/>
+    </marker>
+    <pattern id="bricks" width="40" height="24" patternUnits="userSpaceOnUse">
+      <rect width="40" height="24" fill="#b9c3d6"/>
+      <path d="M0 12 H40 M0 0 H40 M20 0 V12 M0 12 V24 M40 12 V24" stroke="#fbfcfe" stroke-width="2.5"/>
+    </pattern>
+    <symbol id="robot" viewBox="0 0 60 60">
+      <line x1="30" y1="5" x2="30" y2="13" stroke="#0d1730" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="5" r="4" fill="#f0a157"/>
+      <rect x="9" y="13" width="42" height="30" rx="9"/>
+      <circle cx="22" cy="27" r="5" fill="#fff"/>
+      <circle cx="38" cy="27" r="5" fill="#fff"/>
+      <circle cx="23" cy="28" r="2.4" fill="#0d1730"/>
+      <circle cx="39" cy="28" r="2.4" fill="#0d1730"/>
+      <path d="M24 36 Q30 40 36 36" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <rect x="17" y="45" width="26" height="14" rx="5"/>
+    </symbol>
+    <symbol id="person" viewBox="0 0 60 60">
+      <circle cx="30" cy="17" r="11"/>
+      <path d="M8 59 C8 36 52 36 52 59 Z"/>
+    </symbol>
+  </defs>
+
+  <rect width="1200" height="660" fill="#fbfcfe"/>
+  <text x="600" y="50" text-anchor="middle" font-size="32" font-weight="700" fill="#0d1730">Build freely. Go live carefully.</text>
+
+  <!-- Unsafe side -->
+  <rect x="30" y="80" width="545" height="480" rx="22" fill="#fff6ec" stroke="#f0a157" stroke-width="3" stroke-dasharray="12 9"/>
+  <text x="58" y="120" font-size="19" font-weight="800" fill="#c97a2b" letter-spacing="2">UNSAFE INFRASTRUCTURE</text>
+  <text x="58" y="148" font-size="18" fill="#46557a">AI-native teams build here. Rules may be broken.</text>
+
+  <!-- The loop -->
+  <path d="M352 238 Q420 280 410 350" fill="none" stroke="#c97a2b" stroke-width="4" marker-end="url(#arrow-amber)"/>
+  <path d="M338 432 Q280 462 222 432" fill="none" stroke="#c97a2b" stroke-width="4" marker-end="url(#arrow-amber)"/>
+  <path d="M150 350 Q140 280 208 238" fill="none" stroke="#c97a2b" stroke-width="4" marker-end="url(#arrow-amber)"/>
+  <rect x="215" y="196" width="130" height="48" rx="24" fill="#f0a157"/>
+  <text x="280" y="228" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Create</text>
+  <rect x="345" y="362" width="120" height="48" rx="24" fill="#f0a157"/>
+  <text x="405" y="394" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Show</text>
+  <rect x="88" y="362" width="130" height="48" rx="24" fill="#f0a157"/>
+  <text x="153" y="394" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Iterate</text>
+  <text x="280" y="322" text-anchor="middle" font-size="17" fill="#46557a">fast loop</text>
+  <text x="280" y="344" text-anchor="middle" font-size="17" fill="#46557a">days, not quarters</text>
+
+  <!-- Discarded variants -->
+  <g transform="translate(70 478)">
+    <path d="M4 10 H40 L36 50 H8 Z" fill="#dfe5ef" stroke="#8a97b2" stroke-width="2"/>
+    <rect x="0" y="4" width="44" height="8" rx="3" fill="#8a97b2"/>
+    <circle cx="16" cy="2" r="6" fill="#f0a157" opacity="0.7"/>
+    <circle cx="28" cy="0" r="5" fill="#4f8ff7" opacity="0.7"/>
+    <text x="60" y="34" font-size="17" fill="#46557a">Losing variants: cheap, discarded</text>
+  </g>
+
+  <!-- Operationalize arrow -->
+  <path d="M435 300 H585" fill="none" stroke="#0d1730" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="508" y="285" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1730">Operationalize</text>
+
+  <!-- Wall with gate -->
+  <rect x="592" y="80" width="46" height="180" fill="url(#bricks)"/>
+  <rect x="592" y="340" width="46" height="220" fill="url(#bricks)"/>
+  <circle cx="615" cy="300" r="32" fill="#2f9e6a"/>
+  <path d="M600 300 L611 312 L632 288" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="615" y="590" text-anchor="middle" font-size="18" font-weight="700" fill="#0d1730">The gate: operations' standards</text>
+  <text x="615" y="612" text-anchor="middle" font-size="16" fill="#46557a">operations can say no</text>
+
+  <!-- Safe side -->
+  <rect x="655" y="80" width="515" height="480" rx="22" fill="#eef8f2" stroke="#2f9e6a" stroke-width="3"/>
+  <text x="683" y="120" font-size="19" font-weight="800" fill="#22774f" letter-spacing="2">SAFE INFRASTRUCTURE</text>
+  <text x="683" y="148" font-size="18" fill="#46557a">Live products. Every governance rule applies.</text>
+
+  <path d="M650 300 H790" fill="none" stroke="#0d1730" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="800" y="262" width="230" height="76" rx="16" fill="#fff" stroke="#2f9e6a" stroke-width="3"/>
+  <text x="915" y="296" text-anchor="middle" font-size="21" font-weight="700" fill="#0d1730">Live product</text>
+  <text x="915" y="321" text-anchor="middle" font-size="16" fill="#46557a">secure · private · compliant</text>
+
+  <g fill="#8a97b2">
+    <use href="#person" x="790" y="390" width="48" height="48" fill="#f0a157"/>
+    <use href="#person" x="845" y="390" width="48" height="48" fill="#4f8ff7"/>
+    <use href="#person" x="900" y="390" width="48" height="48" fill="#8b6fd6"/>
+    <use href="#person" x="955" y="390" width="48" height="48" fill="#2f9e6a"/>
+    <use href="#person" x="1010" y="390" width="48" height="48" fill="#f0a157"/>
+  </g>
+  <text x="922" y="470" text-anchor="middle" font-size="18" fill="#46557a">customers, their data, their money</text>
+
+  <!-- Agents on both sides -->
+  <use href="#robot" x="470" y="490" width="56" height="56" fill="#4f8ff7"/>
+  <use href="#robot" x="1090" y="490" width="56" height="56" fill="#4f8ff7"/>
+  <text x="600" y="645" text-anchor="middle" font-size="19" fill="#0d1730"><tspan font-weight="700">Both sides are AI-native:</tspan> agents stand up, test, and maintain the infrastructure.</text>
+</svg>

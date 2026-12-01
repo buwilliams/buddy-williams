@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <symbol id="robot" viewBox="0 0 60 60">
+      <line x1="30" y1="5" x2="30" y2="13" stroke="#0d1730" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="5" r="4" fill="#f0a157"/>
+      <rect x="9" y="13" width="42" height="30" rx="9"/>
+      <circle cx="22" cy="27" r="5" fill="#fff"/>
+      <circle cx="38" cy="27" r="5" fill="#fff"/>
+      <circle cx="23" cy="28" r="2.4" fill="#0d1730"/>
+      <circle cx="39" cy="28" r="2.4" fill="#0d1730"/>
+      <path d="M24 36 Q30 40 36 36" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <rect x="17" y="45" width="26" height="14" rx="5"/>
+    </symbol>
+    <symbol id="person" viewBox="0 0 60 60">
+      <circle cx="30" cy="17" r="11"/>
+      <path d="M8 59 C8 36 52 36 52 59 Z"/>
+    </symbol>
+  </defs>
+
+  <rect width="1200" height="620" fill="#fbfcfe"/>
+  <text x="600" y="58" text-anchor="middle" font-size="34" font-weight="700" fill="#0d1730">Two experiments, same agents</text>
+
+  <!-- Experiment 1 -->
+  <rect x="40" y="95" width="540" height="430" rx="22" fill="#fff" stroke="#e1e8f3" stroke-width="2"/>
+  <text x="70" y="145" font-size="25" font-weight="700" fill="#0d1730">1 · Agents alone decide the scope</text>
+  <use href="#robot" x="70" y="175" width="96" height="96" fill="#4f8ff7"/>
+  <text x="190" y="212" font-size="32" font-weight="800" fill="#0d1730">892 features built</text>
+  <text x="190" y="248" font-size="22" fill="#46557a">in 12.6 days, for $25,850</text>
+  <line x1="70" y1="300" x2="550" y2="300" stroke="#e1e8f3" stroke-width="2"/>
+  <text x="70" y="342" font-size="21" fill="#46557a">Then industry reviewers looked…</text>
+  <text x="70" y="384" font-size="25" font-weight="700" fill="#d9534f">✗  Wrong business model</text>
+  <text x="70" y="422" font-size="25" font-weight="700" fill="#d9534f">✗  Product unusable</text>
+  <g transform="translate(455 478) rotate(-10)">
+    <rect x="-98" y="-30" width="196" height="60" rx="8" fill="none" stroke="#d9534f" stroke-width="4"/>
+    <text x="0" y="11" text-anchor="middle" font-size="29" font-weight="800" fill="#d9534f" letter-spacing="3">REJECTED</text>
+  </g>
+
+  <!-- Experiment 2 -->
+  <rect x="620" y="95" width="540" height="430" rx="22" fill="#fff" stroke="#e1e8f3" stroke-width="2"/>
+  <text x="650" y="145" font-size="25" font-weight="700" fill="#0d1730">2 · Orchestrator + industry expert</text>
+  <use href="#person" x="650" y="182" width="84" height="84" fill="#f0a157"/>
+  <use href="#robot" x="716" y="178" width="90" height="90" fill="#4f8ff7"/>
+  <text x="830" y="212" font-size="32" font-weight="800" fill="#0d1730">151 complete jobs</text>
+  <text x="830" y="248" font-size="22" fill="#46557a">in ~11 days, for $11,570</text>
+  <line x1="650" y1="300" x2="1130" y2="300" stroke="#e1e8f3" stroke-width="2"/>
+  <text x="650" y="342" font-size="21" fill="#46557a">Business scope settled first, feedback daily…</text>
+  <text x="650" y="384" font-size="25" font-weight="700" fill="#2f9e6a">✓  Every feature done</text>
+  <text x="650" y="422" font-size="25" font-weight="700" fill="#2f9e6a">✓  98% passed a full audit</text>
+  <g transform="translate(1035 478) rotate(-10)">
+    <rect x="-98" y="-30" width="196" height="60" rx="8" fill="none" stroke="#2f9e6a" stroke-width="4"/>
+    <text x="0" y="11" text-anchor="middle" font-size="29" font-weight="800" fill="#2f9e6a" letter-spacing="3">ACCEPTED</text>
+  </g>
+
+  <text x="600" y="575" text-anchor="middle" font-size="23" fill="#0d1730">The multiplier was the pairing: <tspan font-weight="700">someone who directs AI</tspan> + <tspan font-weight="700">someone who knows the business</tspan>.</text>
+</svg>
