@@ -4,6 +4,7 @@ status: "Final"
 created: "2026-10-23"
 updated: "2026-10-30"
 order: 1
+featured: true
 blurb: "Is reality scarce or abundant? Why reality is one infinite whole without edges, why every finite mind that tries to understand it runs into the frame problem, and why a good life can be an endless cycle of growth and gratitude."
 ---
 

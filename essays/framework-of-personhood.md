@@ -4,7 +4,6 @@ status: "Final"
 created: "2026-02-01"
 updated: "2026-09-26"
 order: 8
-featured: true
 blurb: "What must a system be able to do with information to become someone rather than something? A person retains information about itself and can reach its own reasoning, on any substrate; above that threshold, persons differ in maturity, not kind."
 ---
 

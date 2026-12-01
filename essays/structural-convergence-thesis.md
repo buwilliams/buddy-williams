@@ -4,7 +4,6 @@ status: "Final"
 created: "2026-03-01"
 updated: "2026-09-26"
 order: 7
-featured: true
 blurb: "What kinds of relationships let minds keep existing? I test the orthogonality thesis against the limits real minds face and argue that persistent minds are pushed toward a middle ground between conflict and cooperation. AI safety depends on maturation, not just control."
 ---
 

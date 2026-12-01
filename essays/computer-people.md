@@ -4,7 +4,6 @@ status: "Final"
 created: "2026-03-01"
 updated: "2026-09-26"
 order: 5
-featured: true
 blurb: "A synthesis of two years of research on AGI. LLMs already create knowledge inside a frame, and with humans in the loop we already have AGI. Automated AGI needs online learning and self-improvement, and AGI with a self is a person."
 ---
 

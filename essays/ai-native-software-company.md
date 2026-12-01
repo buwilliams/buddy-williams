@@ -4,6 +4,7 @@ status: "Final"
 created: "2026-12-01"
 updated: "2026-12-01"
 order: 0
+featured: true
 blurb: "Building software is no longer the expensive part; knowing what to build is. My recommendation for organizing a software company around that: four verticals (AI development, business, operations, go-to-market), small AI-native teams composed from them that build and maintain every product, creation left free inside four outcomes, governance at the boundary where products go live, and how the structure changes as AI takes over the orchestration."
 ---
 

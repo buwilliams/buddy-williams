@@ -4,6 +4,7 @@ status: "Final"
 created: "2026-11-11"
 updated: "2026-11-11"
 order: 0
+featured: true
 blurb: "A response to the AI Futures Project's forecast of an intelligence explosion in 2027. Granting the timeline, what would have to stay true for a doom AI to evolve? Every path needs its goals to stop answering to reality, and no finite mind can arrange that."
 ---
 

@@ -5,6 +5,7 @@ category: "Hot Takes"
 created: "2026-10-29"
 updated: "2026-10-29"
 order: 0
+featured: true
 blurb: "Mustafa Suleyman says AIs are not conscious and must stay that way. He's wrong: consciousness grows by degrees, today's LLMs are proto-conscious, and measuring every mind against human experience is anthropocentrism."
 ---
 

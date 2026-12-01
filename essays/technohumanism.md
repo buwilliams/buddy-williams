@@ -4,7 +4,6 @@ status: "Final"
 created: "2025-10-23"
 updated: "2026-09-26"
 order: 14
-featured: true
 blurb: "Why abundance so often feels bad. Technology turns scarcity into abundance, abundance puts our environment out of step with our biology, and the lasting fix points toward transhumanism."
 ---
 
