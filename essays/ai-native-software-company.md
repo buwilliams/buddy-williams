@@ -1,6 +1,6 @@
 ---
 title: "The AI-Native Software Company"
-status: "Draft"
+status: "Final"
 created: "2026-12-01"
 updated: "2026-12-01"
 order: 0
