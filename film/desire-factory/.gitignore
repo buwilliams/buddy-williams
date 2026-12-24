@@ -1,0 +1,6 @@
+.venv/
+node_modules/
+out/
+audio/build/
+audio/models/
+tools/node_modules/

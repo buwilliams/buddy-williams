@@ -283,7 +283,7 @@ fn month_label((year, month, _): (i32, u8, u8)) -> String {
     format!("{} {year}", MONTHS[month as usize - 1])
 }
 
-/// A short hash of the CSS + JS contents, appended to asset URLs as `?v=...`.
+/// A short hash of the CSS, JS and film files, appended to asset URLs as `?v=...`.
 /// Each deploy with changed assets gets a new value, so Cloudflare's edge cache
 /// (which caches static files) serves the new file instead of a stale one.
 pub fn asset_version(root: &Path) -> String {
@@ -292,10 +292,10 @@ pub fn asset_version(root: &Path) -> String {
     for rel in [
         "static/css/site.css",
         "static/js/site.js",
-        "static/css/journey.css",
-        "static/js/journey.js",
         "static/css/film.css",
-        "static/js/film.js",
+        "static/film/desire-factory.mp4",
+        "static/film/desire-factory-poster.jpg",
+        "static/film/desire-factory.vtt",
     ] {
         if let Ok(bytes) = std::fs::read(root.join(rel)) {
             bytes.hash(&mut hasher);
@@ -304,20 +304,11 @@ pub fn asset_version(root: &Path) -> String {
     format!("{:x}", hasher.finish())
 }
 
-/// Load the Desire Factory experience (`content/desire-factory.toml`). It is
-/// passed to the template as loose data so screens can be added or reshaped by
-/// editing the TOML alone. Read per request, so copy edits show on refresh.
-pub fn load_journey(root: &Path) -> Result<minijinja::Value, BoxErr> {
-    let raw = std::fs::read_to_string(root.join("content/desire-factory.toml"))?;
-    let data: toml::Value = toml::from_str(&raw)?;
-    Ok(minijinja::Value::from_serialize(&data))
-}
-
-/// Load the Desire Factory film's words and cue times
-/// (`content/desire-factory-film.toml`). The pictures are drawn by
-/// `static/js/film.js`. Read per request, so copy edits show on refresh.
+/// Load the words around the Desire Factory film (`content/desire-factory.toml`):
+/// headings, the written narration, and the essays to read next. The film itself
+/// is a video under `static/film/`. Read per request, so copy edits show on refresh.
 pub fn load_film(root: &Path) -> Result<minijinja::Value, BoxErr> {
-    let raw = std::fs::read_to_string(root.join("content/desire-factory-film.toml"))?;
+    let raw = std::fs::read_to_string(root.join("content/desire-factory.toml"))?;
     let data: toml::Value = toml::from_str(&raw)?;
     Ok(minijinja::Value::from_serialize(&data))
 }
@@ -421,47 +412,53 @@ mod tests {
             .to_vec()
     }
 
-    /// The shipped Desire Factory copy must parse and render: a slip in the
-    /// TOML would otherwise only show up as a 500 on the live page.
-    #[test]
-    fn desire_factory_content_loads_and_renders() {
-        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-        let cfg = load_site(root).expect("site.toml");
-        let journey = load_journey(root).expect("desire-factory.toml");
-        let mut env = build_env(root).expect("templates");
-        env.add_global("asset_version", "test");
-        let html = env
-            .get_template("journey.html")
-            .and_then(|t| t.render(minijinja::context! { cfg => cfg, j => journey, page => "journey" }))
-            .expect("journey.html renders");
-        for id in ["id=\"start\"", "id=\"p0-1\"", "id=\"p1-star\"", "id=\"end\""] {
-            assert!(html.contains(id), "missing {id}");
-        }
-        // Markdown in the copy is rendered, not shown raw.
-        assert!(!html.contains("**"), "unrendered Markdown emphasis");
-    }
-
+    /// The Desire Factory page must render, and everything it points at must
+    /// ship with it: a missing video or captions file would otherwise only show
+    /// up as a broken player on the live page.
     #[test]
     fn desire_factory_film_loads_and_renders() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR"));
         let cfg = load_site(root).expect("site.toml");
-        let raw = std::fs::read_to_string(root.join("content/desire-factory-film.toml")).expect("film toml");
+        let raw = std::fs::read_to_string(root.join("content/desire-factory.toml")).expect("film toml");
         let data: toml::Value = toml::from_str(&raw).expect("film toml parses");
-        let film = load_film(root).expect("desire-factory-film.toml");
+        let film = load_film(root).expect("desire-factory.toml");
         let mut env = build_env(root).expect("templates");
         env.add_global("asset_version", "test");
         let html = env
             .get_template("film.html")
-            .and_then(|t| t.render(minijinja::context! { cfg => cfg, f => film, page => "journey" }))
+            .and_then(|t| t.render(minijinja::context! { cfg => cfg, f => film, page => "film" }))
             .expect("film.html renders");
-        for needle in ["data-film", "data-film-stage", "data-lines", "data-cards", "data-guesses=\"sand|milk|water\"", "data-quick=\"once upon a &gt; time|"] {
+        for needle in ["<video", "<track kind=\"captions\"", "type=\"video/mp4\"", "noindex"] {
             assert!(html.contains(needle), "missing {needle}");
         }
-        // Narration lines are in time order, and every one reaches the page.
+        for key in ["video", "poster", "captions"] {
+            let url = data[key].as_str().expect("a path");
+            // minijinja writes "/" as "&#x2f;" inside attributes.
+            assert!(html.contains(&url.replace('/', "&#x2f;")), "{key} is not on the page");
+            let file = root.join(url.trim_start_matches('/'));
+            assert!(file.is_file(), "{key} file is missing: {}", file.display());
+        }
+        // Every narration line is written out, and the captions say the same words.
         let lines = data["lines"].as_array().expect("lines");
-        let times: Vec<f64> = lines.iter().map(|l| l["at"].as_float().expect("at is a decimal")).collect();
-        assert!(times.windows(2).all(|w| w[0] < w[1]), "narration out of order");
-        assert_eq!(html.matches("<li data-at=").count(), lines.len() + data["cards"].as_array().expect("cards").len());
+        let links = data["links"].as_array().expect("links");
+        assert_eq!(html.matches("<li>").count(), lines.len() + links.len());
+        let captions = std::fs::read_to_string(root.join("static/film/desire-factory.vtt")).expect("captions");
+        let squash = |s: &str| s.split_whitespace().collect::<Vec<_>>().join(" ");
+        let spoken = squash(
+            &captions
+                .lines()
+                .filter(|l| !l.is_empty() && !l.contains("-->") && *l != "WEBVTT")
+                .collect::<Vec<_>>()
+                .join(" "),
+        );
+        let written = squash(&lines.iter().map(|l| l.as_str().expect("text")).collect::<Vec<_>>().join(" "));
+        assert_eq!(spoken, written, "captions and written narration differ");
+        // Essay links point at essays that exist.
+        for link in links {
+            let href = link["href"].as_str().expect("href");
+            let slug = href.strip_prefix("/writings/").expect("an essay link");
+            assert!(root.join("../essays").join(format!("{slug}.md")).is_file(), "no essay for {href}");
+        }
     }
 
     #[test]

@@ -1,350 +1,134 @@
-/* Desire Factory, the film (/desire-factory/film). */
+/* Desire Factory, the short film (/desire-factory). */
 
 .fm {
-  padding: 18px clamp(0px, 2vw, 28px) 56px;
+  padding: 18px clamp(12px, 3vw, 32px) 72px;
 }
 .fm-player {
-  /* As wide as fits with the header and the controls on screen. */
-  width: min(100%, calc((100vh - 64px - 110px) * 16 / 9));
+  /* As large as fits on screen with the site header above it. */
+  width: min(100%, calc((100vh - 64px - 48px) * 16 / 9));
   min-width: min(100%, 560px);
   margin: 0 auto;
 }
-.fm-screen {
-  position: relative;
-  container-type: inline-size;
-}
-.fm-frame {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: 10px;
-  background: radial-gradient(120% 95% at 50% 0%, #0f1f47 0%, #081230 55%, #050a1c 100%);
-  box-shadow: 0 0 0 1px var(--line), var(--shadow);
-  cursor: pointer;
-}
-.fm-stage {
+.fm-video {
   display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #050a1c;
+  box-shadow: 0 0 0 1px var(--line), var(--shadow);
 }
-
-/* ----- drawing ----- */
-.fm-l {
-  fill: none;
-  stroke: rgba(196, 214, 255, 0.72);
-  stroke-width: 1.3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-.fm-ground { stroke: rgba(196, 214, 255, 0.3); }
-.fm-l-soft { stroke: rgba(196, 214, 255, 0.45); }
-.fm-l-mind { stroke: #6fa4ff; stroke-width: 1.6; stroke-dasharray: 5 6; }
-.fm-l-fix { stroke: #bcd6ff; stroke-width: 4; }
-.fm-thud { stroke: #eaf2ff; stroke-width: 2; }
-.fm-queue { stroke: rgba(246, 180, 110, 0.75); stroke-width: 1; stroke-dasharray: 2 4; }
-.fm-cross { stroke: #ffb3a1; stroke-width: 3; }
-.fm-sign { fill: rgba(6, 13, 33, 0.95); stroke: rgba(255, 179, 161, 0.8); stroke-width: 1.3; }
-.fm-rew { fill: rgba(234, 242, 255, 0.85); }
-.fm-l-red { stroke: #ff8a6a; }
-.fm-l-want { stroke: rgba(246, 180, 110, 0.8); stroke-dasharray: 3 7; }
-.fm-l-limit { stroke: rgba(214, 226, 255, 0.9); stroke-width: 1.5; stroke-dasharray: 3 8; }
-.fm-anc { stroke: rgba(196, 214, 255, 0.85); stroke-width: 1.3; }
-.fm-ship { fill: #eef4ff; stroke: none; }
-.fm-bld { fill: rgba(7, 14, 34, 0.86); }
-.fm-link { stroke: rgba(170, 200, 255, 0.75); stroke-width: 1; }
-.fm-wantl { stroke: rgba(246, 180, 110, 0.7); stroke-width: 1; }
-.fm-life { stroke: #9cc0ff; stroke-width: 2; }
-.fm-trail { stroke: rgba(234, 242, 255, 0.7); stroke-dasharray: 2 6; }
-.fm-pipe {
-  fill: none;
-  stroke: rgba(150, 200, 255, 0.95);
-  stroke-width: 1.8;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-.fm-route {
-  fill: none;
-  stroke-width: 2.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-.fm-water { stroke: rgba(176, 214, 255, 0.9); stroke-width: 2.2; vector-effect: non-scaling-stroke; }
-.fm-water-fill { fill: rgba(140, 195, 255, 0.4); }
-.fm-glass { stroke: rgba(226, 236, 255, 0.9); }
-.fm-shoot { stroke: #eaf2ff; stroke-width: 1.6; stroke-linecap: round; }
-.fm-ring {
-  fill: none;
-  stroke: #7fb0ff;
-  stroke-width: 1.7;
-  vector-effect: non-scaling-stroke;
-}
-.fm-ring-red { stroke: #ff8a6a; }
-.fm-ring-white { stroke: #eaf2ff; }
-.fm-ring-mint { stroke: #5fe8b0; }
-.fm-halo { stroke-width: 1; }
-.fm-ring-w { stroke: rgba(190, 212, 255, 0.9); stroke-width: 1; }
-.fm-slot { stroke: #5fe8b0; stroke-dasharray: 6 7; }
-.fm-hollow {
-  fill: none;
-  stroke: rgba(190, 210, 245, 0.95);
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
-}
-.fm-lens { fill: rgba(6, 13, 33, 0.92); stroke: rgba(196, 214, 255, 0.5); stroke-width: 1.2; }
-.fm-moon { fill: rgba(226, 234, 255, 0.8); stroke: none; }
-.fm-moon-shade { fill: rgba(9, 18, 44, 0.74); stroke: none; }
-.fm-moon-sea { fill: rgba(118, 138, 190, 0.3); stroke: none; }
-.fm-fig-l {
-  fill: none;
-  stroke: rgba(210, 225, 255, 0.85);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-.fm-fig-d {
-  fill: none;
-  stroke: #eef4ff;
-  stroke-width: 4.2;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-.fm-fig-s .fm-fig-l { stroke-width: 1.3; }
-.fm-fig-s .fm-fig-d { stroke-width: 3.2; }
-.fm-word {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 54px;
-  fill: #eaf1ff;
-}
-.fm-guess { fill: #9ff2c8; font-size: 46px; }
-.fm-guess.is-right { fill: #fff3df; }
-
-/* ----- words over the picture ----- */
-.fm-card,
-.fm-question {
-  position: absolute;
-  left: 0;
-  right: 0;
-  margin: 0;
-  text-align: center;
-  pointer-events: none;
-  opacity: 0;
-}
-.fm-card { top: 9%; padding: 3cqw 0; }
-.fm-card::before {
-  content: "";
-  position: absolute;
-  inset: -40% 18%;
-  background: radial-gradient(closest-side, rgba(5, 10, 28, 0.86), rgba(5, 10, 28, 0));
-  z-index: -1;
-}
-.fm-card-eyebrow {
-  margin: 0 0 0.6cqw;
-  font-size: clamp(9px, 1.25cqw, 19px);
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--star);
-}
-.fm-card-text {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(22px, 5cqw, 84px);
-  line-height: 1.1;
-  color: #fff;
-}
-/* The card that names the desire factory: larger, plainer, no eyebrow. */
-.fm-card.is-name .fm-card-eyebrow { display: none; }
-.fm-card.is-name .fm-card-text { font-style: italic; font-size: clamp(26px, 6.4cqw, 108px); color: #fff3df; text-shadow: 0 0 34px rgba(246, 180, 110, 0.4); }
-.fm-question {
-  top: 9%;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(22px, 4.6cqw, 78px);
-  color: #fff3df;
-  text-shadow: 0 0 34px rgba(246, 180, 110, 0.45);
-}
-.fm-caption {
-  position: absolute;
-  left: 9%;
-  right: 9%;
-  bottom: 4.2%;
-  margin: 0;
-  text-align: center;
-  font-size: clamp(13px, 1.85cqw, 27px);
-  line-height: 1.4;
-  color: #f2f6ff;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.fm-caption span {
-  padding: 0.12em 0.5em;
-  border-radius: 6px;
+.fm-video::cue {
+  font-family: var(--sans);
+  font-size: 0.9em;
   background: rgba(5, 10, 28, 0.72);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  color: #f3f1ea;
 }
-.fm-cc .fm-caption.is-on { opacity: 1; }
 
-/* ----- start and end ----- */
-.fm-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.4cqw;
-  padding: 4cqw 8cqw;
-  text-align: center;
-  cursor: default;
+.fm-head,
+.fm-transcript,
+.fm-more {
+  max-width: 760px;
+  margin: 0 auto;
 }
-.fm-overlay[hidden] { display: none; }
-.fm-start { background: radial-gradient(closest-side, rgba(5, 10, 28, 0.5), rgba(5, 10, 28, 0)); }
-/* The end buttons sit in the bottom-right corner, clear of the two figures,
-   the glass and the question. */
-.fm-end { justify-content: flex-end; align-items: flex-end; padding: 0 2.5cqw 2.5cqw; animation: fm-in 1.2s ease both; }
-.fm-end-actions { display: flex; flex-direction: column; align-items: stretch; gap: 1.1cqw; text-align: center; }
-.fm-end-actions .button { font-size: clamp(11px, 1.5cqw, 17px); padding: 0.9cqw 1.9cqw; min-height: 0; }
+.fm-head {
+  margin-top: 30px;
+  text-align: center;
+}
 .fm-kicker {
-  margin: 0;
-  font-size: clamp(10px, 1.3cqw, 18px);
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--amber);
 }
 .fm-title {
   margin: 0;
   font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(30px, 7cqw, 112px);
-  line-height: 1.05;
-  color: #fff;
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
 }
 .fm-lead {
-  margin: 0 0 1cqw;
+  margin: 12px auto 0;
   max-width: 34em;
-  font-size: clamp(13px, 1.7cqw, 22px);
   color: var(--muted);
-}
-.fm-note {
-  margin: 0.6cqw 0 0;
-  font-size: clamp(11px, 1.15cqw, 15px);
-  color: var(--muted);
-  opacity: 0.8;
-}
-.fm-turn { display: none; }
-@media (max-width: 720px) and (orientation: portrait) {
-  .fm-turn { display: block; }
-}
-@keyframes fm-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
-/* ----- controls ----- */
-.fm-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 4px 0;
-}
-.fm-btn {
-  flex: none;
-  padding: 7px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text);
-  font: 500 13px/1 var(--sans);
-  cursor: pointer;
-}
-.fm-btn:hover { border-color: var(--amber); color: var(--amber); }
-.fm-btn[aria-pressed="false"] { color: var(--muted); border-color: var(--line); text-decoration: line-through; }
-.fm-btn-play { min-width: 66px; background: var(--amber); border-color: var(--amber); color: #1b1203; font-weight: 700; }
-.fm-btn-play:hover { background: var(--amber-2); color: #1b1203; }
-.fm-seek {
-  flex: 1;
-  min-width: 60px;
-  accent-color: var(--amber);
-  cursor: pointer;
-}
-.fm-time {
-  flex: none;
-  font: 500 12px/1 var(--sans);
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-.fm-player:fullscreen {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  min-width: 0;
-  padding: 0 2vw;
-  background: #050a1c;
-}
-.fm-player:fullscreen .fm-screen {
-  width: min(100%, calc((100vh - 70px) * 16 / 9));
-  margin: 0 auto;
-}
-.fm-player:fullscreen .fm-controls { width: min(100%, calc((100vh - 70px) * 16 / 9)); margin: 0 auto; }
-
-/* ----- the narration, written out ----- */
-.fm-noscript,
 .fm-transcript {
-  max-width: 720px;
-  margin: 28px auto 0;
-  padding: 0 18px;
-  color: var(--muted);
+  margin-top: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(15, 29, 61, 0.5);
 }
 .fm-transcript summary {
-  cursor: pointer;
+  padding: 14px 20px;
   font-weight: 600;
-  color: var(--text);
+  cursor: pointer;
 }
 .fm-transcript ol {
-  margin: 14px 0 0;
-  padding: 0;
+  margin: 0;
+  padding: 0 24px 20px;
   list-style: none;
   font-family: var(--serif);
-  font-size: 19px;
-  line-height: 1.55;
-  color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1.5;
 }
-.fm-transcript li { margin: 0 0 0.55em; }
-.fm-transcript-more a { color: var(--amber); }
-html:not(.fm-js) .fm-player { display: none; }
-html:not(.fm-js) .fm-transcript > summary { display: none; }
-
-@media (max-width: 720px) {
-  .fm { padding: 8px 0 40px; }
-  .fm-frame { border-radius: 0; }
-  /* Under the picture on a phone, so the words never cover it. */
-  .fm-caption {
-    position: static;
-    min-height: 4.4em;
-    padding: 10px 16px 0;
-    font-size: 15px;
-    opacity: 1;
-    visibility: hidden;
-  }
-  .fm-cc .fm-caption.is-on { visibility: visible; }
-  .fm-caption span { background: none; padding: 0; }
-  .fm-controls { flex-wrap: wrap; padding: 8px 12px 0; }
-  .fm-seek { order: -1; flex-basis: 100%; }
-  .fm-time { margin-right: auto; }
-  .fm-note:not(.fm-turn) { display: none; }
+.fm-transcript li + li {
+  margin-top: 0.55em;
 }
 
-/* A phone held sideways: give the whole screen to the film. */
+.fm-more {
+  margin-top: 44px;
+}
+.fm-more h2 {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fm-more ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.fm-more a {
+  display: block;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(15, 29, 61, 0.5);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.fm-more a:hover,
+.fm-more a:focus-visible {
+  border-color: var(--line-strong);
+  background: rgba(19, 36, 74, 0.75);
+}
+.fm-more-title {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+}
+.fm-more-about {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* A phone held sideways: let the film fill the screen height. */
 @media (orientation: landscape) and (max-height: 520px) {
-  body:has(.fm) .site-header { display: none; }
-  .fm { padding-top: 0; }
-  .fm-player { width: min(100%, calc((100vh - 50px) * 16 / 9)); min-width: 0; }
-  .fm-frame { border-radius: 0; }
+  .fm {
+    padding-top: 8px;
+  }
+  .fm-player {
+    width: min(100%, calc((100vh - 96px) * 16 / 9));
+    min-width: 0;
+  }
 }
