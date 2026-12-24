@@ -1,0 +1,642 @@
+{% extends "base.html" %}
+{% block title %}{{ j.title }} — {{ cfg.name }}{% endblock %}
+{% block description %}{{ j.lead }}{% endblock %}
+{% block body_class %}df-body{% endblock %}
+{% block head %}
+    <!-- Draft: keep out of search results until it is published on purpose. -->
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/static/css/journey.css?v={{ asset_version }}" />
+{% endblock %}
+
+{#- The figure's stars and paths. Rendered twice: once upright, once reflected
+    (the "mirror"), so both respond to the same state classes. -#}
+{% macro fig_core() %}
+<path class="fig-arc fig-arc-main" d="M80,170 Q300,0 560,80" />
+<path class="fig-arc fig-arc-x x1" d="M80,170 Q250,110 420,140" />
+<path class="fig-arc fig-arc-x x2" d="M80,170 Q340,215 604,158" />
+<path class="fig-arc fig-arc-x x3" d="M80,170 Q190,215 300,196" />
+<path class="fig-arc fig-drift" d="M80,170 C150,118 196,214 268,178 S372,118 432,168 S548,214 640,182" />
+<circle class="fig-dot dd" r="4"><animateMotion dur="7s" repeatCount="indefinite" path="M80,170 C150,118 196,214 268,178 S372,118 432,168 S548,214 640,182" /></circle>
+<circle class="fig-dot d1" r="4.5"><animateMotion dur="5s" repeatCount="indefinite" path="M80,170 Q300,0 560,80" /></circle>
+<circle class="fig-dot d2" r="3.5"><animateMotion dur="5s" begin="-1.7s" repeatCount="indefinite" path="M80,170 Q300,0 560,80" /></circle>
+<circle class="fig-dot d3" r="3.5"><animateMotion dur="5s" begin="-3.4s" repeatCount="indefinite" path="M80,170 Q300,0 560,80" /></circle>
+<circle class="fig-dot dx x1" r="3"><animateMotion dur="4.2s" begin="-1s" repeatCount="indefinite" path="M80,170 Q250,110 420,140" /></circle>
+<circle class="fig-dot dx x2" r="3"><animateMotion dur="5.6s" begin="-2.4s" repeatCount="indefinite" path="M80,170 Q340,215 604,158" /></circle>
+<circle class="fig-dot dx x3" r="3"><animateMotion dur="3.4s" begin="-0.6s" repeatCount="indefinite" path="M80,170 Q190,215 300,196" /></circle>
+<g class="fig-star fig-is" transform="translate(80,170)">
+  <circle class="glow" r="34" fill="url(#df-g-blue)" />
+  <path class="spark" d="M0,-15 L2.6,-2.6 L15,0 L2.6,2.6 L0,15 L-2.6,2.6 L-15,0 L-2.6,-2.6 Z" />
+  <circle class="core" r="3.4" />
+</g>
+<g class="fig-star fig-wanted" transform="translate(560,80)">
+  <circle class="glow" r="40" fill="url(#df-g-amber)" />
+  <path class="spark" d="M0,-18 L3,-3 L18,0 L3,3 L0,18 L-3,3 L-18,0 L-3,-3 Z" />
+  <circle class="core" r="3.8" />
+</g>
+<g class="fig-star fig-wx x1" transform="translate(420,140)">
+  <circle class="glow" r="22" fill="url(#df-g-amber)" />
+  <path class="spark" d="M0,-10 L1.8,-1.8 L10,0 L1.8,1.8 L0,10 L-1.8,1.8 L-10,0 L-1.8,-1.8 Z" />
+</g>
+<g class="fig-star fig-wx x2" transform="translate(604,158)">
+  <circle class="glow" r="24" fill="url(#df-g-amber)" />
+  <path class="spark" d="M0,-11 L2,-2 L11,0 L2,2 L0,11 L-2,2 L-11,0 L-2,-2 Z" />
+</g>
+<g class="fig-star fig-wx x3" transform="translate(300,196)">
+  <circle class="glow" r="20" fill="url(#df-g-amber)" />
+  <path class="spark" d="M0,-9 L1.6,-1.6 L9,0 L1.6,1.6 L0,9 L-1.6,1.6 L-9,0 L-1.6,-1.6 Z" />
+</g>
+{% endmacro %}
+
+{#- Pictures for scenes. Elements with data-from="n" appear at step n
+    (and leave after data-until); the picture also carries classes s0, s1, ...
+    for every step reached, which the stylesheet uses to move things. -#}
+{% macro art_stairs() %}
+<svg viewBox="0 0 640 250" focusable="false">
+  <path class="art-line" d="M60,228 H150 V192 H235 V156 H320 V120 H405 V84 H600" />
+  <path class="art-ghost" data-from="1" d="M490,84 V48 H575" />
+  {% for v in [[60,228],[150,192],[235,156],[320,120],[405,84],[600,84]] %}<circle class="art-vertex" cx="{{ v[0] }}" cy="{{ v[1] }}" r="3.2" />{% endfor %}
+  <g class="art-foot">
+    <circle r="20" fill="url(#df-g-blue)" />
+    <circle r="7" fill="#fff" />
+  </g>
+</svg>
+{% endmacro %}
+
+{% macro art_gaps() %}
+<div class="art-gaps">
+  <div class="gap-row is-a">
+    <span class="gap-dot is-is"><i>the room: cold</i></span>
+    <span class="gap-dot is-ghost"><i>expected: warm</i></span>
+    <b data-from="1">you change your mind</b>
+  </div>
+  <div class="gap-row is-b" data-from="2">
+    <span class="gap-dot is-is"><i>the room: cold</i></span>
+    <span class="gap-dot is-wanted"><i>wanted: warm</i></span>
+    <b data-from="2">you change the room</b>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro art_othello() %}
+<svg viewBox="0 0 640 250" focusable="false">
+  <text class="art-mono" x="34" y="92">f5 d6 c3 d3</text>
+  <text class="art-mono" x="34" y="126">c4 f4 c5 b3</text>
+  <text class="art-mono" x="34" y="160">c2 e6 …</text>
+  <path class="art-line is-thin" d="M228,125 H322 M306,113 L322,125 L306,137" />
+  <rect class="art-box" x="352" y="14" width="222" height="222" rx="16" />
+  <text class="art-q" x="463" y="143" data-from="0" data-until="0">?</text>
+  <g data-from="1">
+    <g class="art-grid">
+      {% for i in range(9) %}
+      <path d="M{{ 367 + i * 24 }},29 V221 M367,{{ 29 + i * 24 }} H559" />
+      {% endfor %}
+    </g>
+    {% set discs = [[3,3,1],[4,4,1],[3,4,0],[4,3,0],[5,4,0],[2,2,1],[3,2,1],[2,3,0],[4,2,0],[5,5,1],[3,5,0],[2,4,1]] %}
+    {% for d in discs %}
+    <circle class="art-disc {% if d[2] %}is-light{% else %}is-dark{% endif %}{% if loop.index == 5 %} is-flip{% endif %}" cx="{{ 379 + d[0] * 24 }}" cy="{{ 41 + d[1] * 24 }}" r="9" />
+    {% endfor %}
+  </g>
+  <rect class="art-guess" data-from="1" data-until="1" x="{{ 367 + 6 * 24 + 2 }}" y="{{ 29 + 4 * 24 + 2 }}" width="20" height="20" rx="4" />
+  <rect class="art-guess" data-from="2" x="{{ 367 + 5 * 24 + 2 }}" y="{{ 29 + 2 * 24 + 2 }}" width="20" height="20" rx="4" />
+</svg>
+{% endmacro %}
+
+{% macro art_chain(labels, mode) %}
+{%- set n = labels | length -%}
+{%- set dx = 520 / (n - 1 if n > 1 else 1) -%}
+{%- set dy = 84 / (n - 1 if n > 1 else 1) -%}
+<svg viewBox="0 0 640 210" focusable="false" data-chain="{{ mode }}">
+  {% for label in labels %}
+  {%- set x = 60 + loop.index0 * dx -%}
+  {%- set y = 150 - loop.index0 * dy -%}
+  <g class="art-node" data-node="{{ loop.index0 }}">
+    {% if not loop.first %}<line class="art-link" x1="{{ (x - dx) | round(1) }}" y1="{{ (y + dy) | round(1) }}" x2="{{ x | round(1) }}" y2="{{ y | round(1) }}" />{% endif %}
+    <g transform="translate({{ x | round(1) }},{{ y | round(1) }})">
+      <circle class="glow is-had" r="26" fill="url(#df-g-blue)" />
+      <circle class="glow is-wanted" r="30" fill="url(#df-g-amber)" />
+      <path class="spark" d="M0,-13 L2.3,-2.3 L13,0 L2.3,2.3 L0,13 L-2.3,2.3 L-13,0 L-2.3,-2.3 Z" />
+      <text y="{% if loop.index0 % 2 %}-26{% else %}44{% endif %}">{{ label }}</text>
+    </g>
+  </g>
+  {% endfor %}
+</svg>
+{% endmacro %}
+
+{% macro art_nextword() %}
+<div class="art-next">
+  <p class="next-line">The cat sat on the
+    <span class="next-slot">
+      <span class="next-hidden" data-from="0" data-until="0">?</span>
+      <span class="next-guess" data-from="1" data-until="1">roof</span>
+      <span class="next-truth" data-from="2">mat</span>
+    </span>
+  </p>
+  <p class="next-note">
+    <span data-from="0" data-until="0">the next word, hidden</span>
+    <span data-from="1" data-until="1">the machine&rsquo;s guess</span>
+    <span data-from="2" data-until="2">the real word</span>
+    <span data-from="3">again, many billions of times</span>
+  </p>
+</div>
+{% endmacro %}
+
+{% macro art_blanks(rows) %}
+<ul class="art-blanks{% if rows | length == 1 %} is-solo{% endif %}">
+  {% for r in rows %}
+  {%- set ans = r.answer_at | default(r.at) -%}
+  <li data-from="{{ r.at }}">
+    <span class="blank-text">{{ r.text }}
+      {% if r.word %}
+      <span class="blank-slot">
+        <b class="blank-q" data-from="{{ r.at }}" data-until="{{ ans - 1 }}">___</b>
+        <b class="blank-word" data-from="{{ ans }}">{{ r.word }}</b>
+      </span>
+      {% endif %}
+    </span>
+    {% if r.needs %}<em data-from="{{ ans }}">{{ r.needs }}</em>{% endif %}
+    {% if r.gone_at is defined %}<i class="blank-strike" data-from="{{ r.gone_at }}"></i>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro art_compare(beat) %}
+<div class="art-compare">
+  <div class="cmp-row is-head"><span></span><b>{{ beat.compare_left }}</b><b>{{ beat.compare_right }}</b></div>
+  {% for r in beat.rows %}
+  <div class="cmp-row" data-from="{{ r.at }}"><span>{{ r.text }}</span><b class="is-human">{{ r.human }}</b><b class="is-ai">{{ r.ai }}</b></div>
+  {% endfor %}
+  {% if beat.crowd_at is defined %}
+  <div class="cmp-crowd" data-from="{{ beat.crowd_at }}">{% for i in range(72) %}<i></i>{% endfor %}</div>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{#- A sentence as a line of stars; the next one is hidden, guessed, then shown. -#}
+{% macro art_words(words, guess, truth) %}
+{%- set n = words | length -%}
+{%- set dx = 540 / n -%}
+{%- set dy = 70 / n -%}
+<svg class="art-words" viewBox="0 0 640 200" focusable="false">
+  {% for w in words %}
+  {%- set x = 50 + loop.index0 * dx -%}
+  {%- set y = 140 - loop.index0 * dy -%}
+  <line class="art-link" x1="{{ x | round(1) }}" y1="{{ y | round(1) }}" x2="{{ (x + dx) | round(1) }}" y2="{{ (y - dy) | round(1) }}" />
+  <g transform="translate({{ x | round(1) }},{{ y | round(1) }})">
+    <circle r="20" fill="url(#df-g-blue)" />
+    <path class="art-spark" d="M0,-13 L2.3,-2.3 L13,0 L2.3,2.3 L0,13 L-2.3,2.3 L-13,0 L-2.3,-2.3 Z" transform="scale(0.8)" />
+    <text y="40">{{ w }}</text>
+  </g>
+  {% endfor %}
+  <g class="word-next" transform="translate(590,70)">
+    <circle class="word-ring" r="15" data-from="0" data-until="1" />
+    <g data-from="1" data-until="1"><circle r="22" fill="url(#df-g-blue)" /><path class="art-spark" d="M0,-13 L2.3,-2.3 L13,0 L2.3,2.3 L0,13 L-2.3,2.3 L-13,0 L-2.3,-2.3 Z" transform="scale(0.8)" /></g>
+    <g data-from="2"><circle r="30" fill="url(#df-g-amber)" /><path class="art-spark is-amber" d="M0,-13 L2.3,-2.3 L13,0 L2.3,2.3 L0,13 L-2.3,2.3 L-13,0 L-2.3,-2.3 Z" /></g>
+    <text y="44" class="is-q" data-from="0" data-until="0">?</text>
+    <text y="44" class="is-guess" data-from="1" data-until="1">{{ guess }}</text>
+    <text y="44" class="is-truth" data-from="2">{{ truth }}</text>
+  </g>
+</svg>
+{% endmacro %}
+
+{#- One guess at the centre, and the kinds of knowledge it draws on around it. -#}
+{% macro art_radial(center, rows) %}
+{%- set pts = [[150,56,"end"],[490,56,"start"],[128,166,"end"],[512,166,"start"],[320,230,"middle"]] -%}
+<svg class="art-radial" viewBox="0 0 640 262" focusable="false">
+  {% for r in rows %}
+  {%- set q = pts[loop.index0] -%}
+  <g data-from="{{ r.at }}">
+    <line class="art-link" x1="320" y1="124" x2="{{ q[0] }}" y2="{{ q[1] }}" />
+    <g transform="translate({{ q[0] }},{{ q[1] }})">
+      <circle r="20" fill="url(#df-g-blue)" />
+      <path class="art-spark" d="M0,-13 L2.3,-2.3 L13,0 L2.3,2.3 L0,13 L-2.3,2.3 L-13,0 L-2.3,-2.3 Z" transform="scale(0.8)" />
+    </g>
+    <text x="{{ q[0] + (-20 if q[2] == "end" else (20 if q[2] == "start" else 0)) }}" y="{{ q[1] + (30 if q[2] == "middle" else 6) }}" text-anchor="{{ q[2] }}">{{ r.text }}</text>
+  </g>
+  {% endfor %}
+  <g class="radial-center" transform="translate(320,124)">
+    <circle r="32" fill="url(#df-g-amber)" />
+    <path class="art-spark is-amber" d="M0,-13 L2.3,-2.3 L13,0 L2.3,2.3 L0,13 L-2.3,2.3 L-13,0 L-2.3,-2.3 Z" />
+    <text y="-24">{{ center }}</text>
+  </g>
+</svg>
+{% endmacro %}
+
+{#- Two kinds of mind as two stars; the new one multiplies. -#}
+{% macro art_minds(beat) %}
+<svg class="art-minds" viewBox="0 0 640 250" focusable="false">
+  <g class="minds-crowd" data-from="{{ beat.crowd_at }}">
+    {% for q in [[454,21],[536,13],[387,56],[390,15],[517,45],[618,11],[588,34],[450,86],[418,63],[510,12],[543,48],[572,75],[504,92],[584,99],[414,17],[387,81],[471,91],[442,47],[612,74],[378,99],[414,82],[379,33],[613,50],[608,103],[584,53],[537,84],[555,23],[421,37],[516,75],[435,8],[550,68],[591,72],[558,102],[490,18]] %}<path class="art-spark is-amber" d="M0,-13 L2.3,-2.3 L13,0 L2.3,2.3 L0,13 L-2.3,2.3 L-13,0 L-2.3,-2.3 Z" transform="translate({{ q[0] }},{{ q[1] }}) scale(0.42)" />{% endfor %}
+  </g>
+  <g transform="translate(160,56)"><circle r="30" fill="url(#df-g-blue)" /><path class="art-spark" d="M0,-13 L2.3,-2.3 L13,0 L2.3,2.3 L0,13 L-2.3,2.3 L-13,0 L-2.3,-2.3 Z" /></g>
+  <g transform="translate(480,56)"><circle r="32" fill="url(#df-g-amber)" /><path class="art-spark is-amber" d="M0,-13 L2.3,-2.3 L13,0 L2.3,2.3 L0,13 L-2.3,2.3 L-13,0 L-2.3,-2.3 Z" /></g>
+  <text class="minds-head" x="160" y="112">{{ beat.compare_left }}</text>
+  <text class="minds-head is-ai" x="480" y="112">{{ beat.compare_right }}</text>
+  {% for r in beat.rows %}
+  {%- set y = 152 + loop.index0 * 36 -%}
+  <g data-from="{{ r.at }}">
+    <text class="minds-what" x="320" y="{{ y }}">{{ r.text }}</text>
+    <text class="minds-val" x="160" y="{{ y }}">{{ r.human }}</text>
+    <text class="minds-val is-ai" x="480" y="{{ y }}">{{ r.ai }}</text>
+  </g>
+  {% endfor %}
+</svg>
+{% endmacro %}
+
+{% macro art_lifeline() %}
+<div class="art-life">
+  <div class="life-bar">
+    <span class="life-seg is-school">school</span>
+    <span class="life-seg is-work">work</span>
+    <span class="life-seg is-rest">rest</span>
+    <span class="life-seg is-more">?</span>
+  </div>
+  <div class="life-scale"><span>birth</span><span>about 80 years</span></div>
+</div>
+{% endmacro %}
+
+{% macro art_tree(root, labels) %}
+{%- set xs = [95, 245, 395, 545] -%}
+<svg class="art-tree" viewBox="0 0 640 256" focusable="false">
+  {% for label in labels %}
+  {%- set x = xs[loop.index0] -%}
+  <g data-from="1">
+    <path class="tree-link" d="M320,44 L{{ x }},112" />
+    <g class="tree-node" transform="translate({{ x }},124)">
+      <circle r="20" fill="url(#df-g-blue)" />
+      <path class="spark" d="M0,-10 L1.8,-1.8 L10,0 L1.8,1.8 L0,10 L-1.8,1.8 L-10,0 L-1.8,-1.8 Z" />
+      <text x="{% if loop.index0 < 2 %}-16{% else %}16{% endif %}" y="-8" class="{% if loop.index0 < 2 %}is-left{% else %}is-right{% endif %}">{{ label }}</text>
+    </g>
+  </g>
+  <g data-from="2">
+    {% for k in range(3) %}
+    {%- set cx = x + (k - 1) * 44 -%}
+    <path class="tree-link" d="M{{ x }},136 L{{ cx }},194" />
+    <circle class="tree-dot" cx="{{ cx }}" cy="200" r="4.5" />
+    <path class="tree-link is-stub" d="M{{ cx }},210 V246" />
+    {% endfor %}
+  </g>
+  {% endfor %}
+  <g class="tree-root" transform="translate(320,30)">
+    <circle r="28" fill="url(#df-g-amber)" />
+    <path class="spark" d="M0,-13 L2.3,-2.3 L13,0 L2.3,2.3 L0,13 L-2.3,2.3 L-13,0 L-2.3,-2.3 Z" />
+    <text x="24" y="-4">{{ root }}</text>
+  </g>
+</svg>
+{% endmacro %}
+
+{% macro star_glyph() %}
+<svg viewBox="-24 -24 48 48" aria-hidden="true" focusable="false">
+  <circle r="22" fill="url(#df-g-amber)" />
+  <path d="M0,-18 L3,-3 L18,0 L3,3 L0,18 L-3,3 L-18,0 L-3,-3 Z" fill="#ffe2bd" />
+</svg>
+{% endmacro %}
+
+{% block content %}
+{%- set ns = namespace(stars=0, n=0) -%}
+{%- for part in j.parts %}{% if part.star %}{% set ns.stars = ns.stars + 1 %}{% endif %}{% endfor -%}
+{%- set ys = [30, 14, 27, 8, 22, 11, 26, 9, 20, 12] -%}
+{%- set step = 180 / (ns.stars - 1 if ns.stars > 1 else 1) -%}
+
+<main class="df" data-df>
+  <div class="df-sky" aria-hidden="true">
+    <div class="df-sky-img"></div>
+    <div class="df-glow"></div>
+    <div class="df-veil"></div>
+    <canvas class="df-stars"></canvas>
+  </div>
+
+  <!-- The figure: what is, what is wanted, and the transformation between them. -->
+  <div class="df-figure has-is has-wanted has-path" data-figure aria-hidden="true">
+    <div class="df-figure-inner">
+      <svg viewBox="0 0 640 330" focusable="false">
+        <defs>
+          <radialGradient id="df-g-blue">
+            <stop offset="0" stop-color="#cfe0ff" stop-opacity="0.85" />
+            <stop offset="0.28" stop-color="#7fb0ff" stop-opacity="0.32" />
+            <stop offset="1" stop-color="#4f8ff7" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="df-g-amber">
+            <stop offset="0" stop-color="#ffe2bd" stop-opacity="0.9" />
+            <stop offset="0.28" stop-color="#f6b46e" stop-opacity="0.36" />
+            <stop offset="1" stop-color="#f0a157" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="df-g-path" gradientUnits="userSpaceOnUse" x1="80" y1="170" x2="604" y2="80">
+            <stop offset="0" stop-color="#8fb8ff" />
+            <stop offset="1" stop-color="#f6b46e" />
+          </linearGradient>
+        </defs>
+        <g class="fig-upright">{{ fig_core() }}</g>
+        <line class="fig-horizon" x1="24" y1="226" x2="616" y2="226" />
+        <g class="fig-reflect" transform="translate(0,226) scale(1,-0.52) translate(0,-226)">{{ fig_core() }}</g>
+      </svg>
+      <p class="fig-label fig-label-is"><span data-fig-label="is">{{ j.figure.is }}</span><em data-fig-sub="is"></em></p>
+      <p class="fig-label fig-label-wanted"><span data-fig-label="wanted">{{ j.figure.wanted }}</span><em data-fig-sub="wanted"></em></p>
+      <p class="fig-label fig-label-path"><span data-fig-label="path">{{ j.figure.path }}</span><em data-fig-sub="path"></em></p>
+      <p class="fig-label fig-label-top">{{ j.figure.mirror_top }}</p>
+      <p class="fig-label fig-label-bottom">{{ j.figure.mirror_bottom }}</p>
+    </div>
+  </div>
+
+  <div class="df-beats">
+    <!-- Arrival -->
+    <section class="df-beat df-title is-active" id="start" data-kind="title" data-part="0" data-fig="none">
+      <p class="df-eyebrow">A guided journey</p>
+      <h1 class="df-title-h" data-focus tabindex="-1">{{ j.title }}</h1>
+      <p class="df-title-lead">{{ j.lead | mdi | safe }}</p>
+      <div class="df-title-actions">
+        <a class="button primary large" href="#p0-1" data-begin>{{ j.begin }}</a>
+        <a class="button ghost large df-resume" href="#start" data-resume>{{ j.resume }}</a>
+        {% if j.film %}<a class="button ghost large" href="/desire-factory/film">{{ j.film }}</a>{% endif %}
+      </div>
+      <p class="df-title-note">{{ j.note }}</p>
+    </section>
+
+    {% for part in j.parts %}
+    {%- set pi = loop.index0 -%}
+    {%- if part.star %}{% set ns.n = ns.n + 1 %}{% endif -%}
+    {%- set eyebrow = "Part " ~ ns.n ~ " · " ~ part.title if part.star else "" -%}
+
+    {% if part.star %}
+    <section class="df-beat df-partbeat" id="p{{ pi }}" data-kind="part" data-part="{{ pi }}">
+      <p class="df-eyebrow">Part {{ ns.n }} of {{ ns.stars }}</p>
+      <h2 class="df-part-title" data-focus tabindex="-1">{{ part.title | mdi | safe }}</h2>
+      {% if part.lead %}<p class="df-part-lead">{{ part.lead | mdi | safe }}</p>{% endif %}
+    </section>
+    {% endif %}
+
+    {% for beat in part.beats %}
+    <section
+      class="df-beat is-{{ beat.kind }}"
+      id="p{{ pi }}-{{ loop.index }}"
+      data-kind="{{ beat.kind }}"
+      data-part="{{ pi }}"
+      {% if beat.fig %}data-fig="{{ beat.fig }}"{% endif %}
+      {% if beat.fig_after %}data-fig-after="{{ beat.fig_after }}"{% endif %}
+      {% if beat.remember %}data-remember="{{ beat.remember }}"{% endif %}
+      {% if beat.recall %}data-recall="{{ beat.recall }}"{% endif %}
+    >
+      {% if eyebrow %}<p class="df-eyebrow">{{ eyebrow }}</p>{% endif %}
+      {% if beat.heading %}<h2 class="df-h" data-focus tabindex="-1">{{ beat.heading | mdi | safe }}</h2>{% endif %}
+      {% if beat.body %}<div class="df-prose">{{ beat.body | md | safe }}</div>{% endif %}
+
+      {% if beat.kind == "scene" %}
+        {% if beat.art %}
+        <div class="df-art is-{{ beat.art }}" data-art aria-hidden="true">
+          {%- if beat.art == "stairs" %}{{ art_stairs() }}
+          {%- elif beat.art == "gaps" %}{{ art_gaps() }}
+          {%- elif beat.art == "othello" %}{{ art_othello() }}
+          {%- elif beat.art == "nextword" %}{{ art_nextword() }}
+          {%- elif beat.art == "blanks" %}{{ art_blanks(beat.rows) }}
+          {%- elif beat.art == "words" %}{{ art_words(beat.words, beat.guess, beat.truth) }}
+          {%- elif beat.art == "radial" %}{{ art_radial(beat.center, beat.rows) }}
+          {%- elif beat.art == "minds" %}{{ art_minds(beat) }}
+          {%- elif beat.art == "compare" %}{{ art_compare(beat) }}
+          {%- elif beat.art == "lifeline" %}{{ art_lifeline() }}
+          {%- elif beat.art == "tree" %}{{ art_tree(beat.tree_root, beat.tree) }}
+          {%- elif beat.art == "chain" %}{{ art_chain(beat.chain, beat.chain_mode | default("frontier")) }}
+          {%- endif %}
+        </div>
+        {% endif %}
+        <ol class="df-steps" aria-live="polite">
+          {% for st in beat.steps %}
+          <li class="df-step"{% if st.fig %} data-fig="{{ st.fig }}"{% endif %}{% if st.chain_at is defined %} data-node="{{ st.chain_at }}"{% endif %}>{{ st.text | md | safe }}</li>
+          {% endfor %}
+        </ol>
+
+      {% elif beat.kind == "ask" %}
+        {% if beat.recall %}
+        <p class="df-recall" data-recall-out><span>{{ beat.recall_label }}</span> <strong></strong></p>
+        {% endif %}
+        {% for q in beat.questions %}
+        <div
+          class="df-q"
+          data-q
+          {% if q.answer is defined %}data-answer="{% if q.answer is sequence %}{{ q.answer | join(',') }}{% else %}{{ q.answer }}{% endif %}"{% endif %}
+        >
+          <h3 class="df-prompt{% if beat.questions | length > 1 %} is-small{% endif %}"{% if loop.first and not beat.heading %} data-focus tabindex="-1"{% endif %}>{{ q.prompt | mdi | safe }}</h3>
+          <div class="df-choices" role="group" aria-label="Choices">
+            {% for c in q.choices %}
+            <button
+              type="button"
+              class="df-choice"
+              data-i="{{ loop.index }}"
+              {% if q.replies and q.replies[loop.index0] %}data-reply="{{ q.replies[loop.index0] | mdi }}"{% endif %}
+            >
+              <span class="df-choice-text">{{ c | mdi | safe }}</span>
+            </button>
+            {% endfor %}
+          </div>
+          <p class="df-after" aria-live="polite">{% if q.after %}{{ q.after | mdi | safe }}{% endif %}</p>
+        </div>
+        {% endfor %}
+        {% if beat.reveal %}<div class="df-reveal df-prose" aria-live="polite">{{ beat.reveal | md | safe }}</div>{% endif %}
+
+      {% elif beat.kind == "examples" %}
+        <div class="df-tabs" role="group" aria-label="Examples">
+          {% for ex in beat.examples %}
+          <button
+            type="button"
+            class="df-tab"
+            data-ex="{{ loop.index0 }}"
+            data-is="{{ ex.is }}"
+            data-wanted="{{ ex.wanted }}"
+            data-path="{{ ex.path }}"
+          >
+            {{ ex.name }}
+          </button>
+          {% endfor %}
+        </div>
+        {% for ex in beat.examples %}
+        <div class="df-ex" data-ex-panel="{{ loop.index0 }}">
+          <h3 class="df-ex-name">{{ ex.name }}</h3>
+          <dl class="df-pieces">
+            <div class="df-piece is-is">
+              <dt>{{ j.figure.is }}</dt>
+              <dd>{{ ex.is | mdi | safe }}</dd>
+            </div>
+            <div class="df-piece is-path">
+              <dt>{{ j.figure.path }}</dt>
+              <dd>{{ ex.path | mdi | safe }}</dd>
+            </div>
+            <div class="df-piece is-wanted">
+              <dt>{{ j.figure.wanted }}</dt>
+              <dd>{{ ex.wanted | mdi | safe }}</dd>
+            </div>
+          </dl>
+          {% if ex.note %}<p class="df-ex-note">{{ ex.note | mdi | safe }}</p>{% endif %}
+        </div>
+        {% endfor %}
+
+      {% elif beat.kind == "layers" %}
+        <ol class="df-layers">
+          {% for l in beat.layers %}
+          <li class="df-layer" data-step style="--depth: {{ loop.index0 }}">
+            <p class="df-layer-head">
+              <span class="df-layer-name">{{ l.name }}</span>
+              <span class="df-layer-tag">{{ l.tag }}</span>
+            </p>
+            <p class="df-layer-q">{{ l.question | mdi | safe }}</p>
+            <p class="df-layer-ex">{{ l.example | mdi | safe }}</p>
+          </li>
+          {% endfor %}
+        </ol>
+        {% if beat.note %}<div class="df-note df-prose" data-step>{{ beat.note | md | safe }}</div>{% endif %}
+
+      {% elif beat.kind == "dial" %}
+        <div class="df-dial" data-dial>
+          <div class="df-dial-control">
+            <p class="df-dial-label">{{ beat.dial_label }}</p>
+            <div class="df-dial-track" role="group" aria-label="{{ beat.dial_label }}">
+              <span class="df-dial-fill" aria-hidden="true"></span>
+              {% for lv in beat.levels %}
+              <button type="button" class="df-pip" data-level="{{ loop.index0 }}" aria-label="Level {{ loop.index }} of {{ beat.levels | length }}"></button>
+              {% endfor %}
+            </div>
+            <p class="df-dial-ends" aria-hidden="true"><span>less</span><span>more</span></p>
+          </div>
+          <div class="df-dial-body{% if not beat.layers %} is-plain{% endif %}">
+            {% if beat.layers %}
+            <ol class="df-dial-stack" aria-hidden="true">
+              {% for name in beat.layers %}
+              <li class="df-dial-layer" data-layer="{{ loop.index }}"><span>{{ name }}</span></li>
+              {% endfor %}
+            </ol>
+            {% endif %}
+            <div class="df-dial-read">
+              {% if beat.layers %}
+              <p class="df-dial-legend">
+                <span class="is-you">{{ beat.you_label }}</span>
+                <span class="is-they">{{ beat.they_label }}</span>
+              </p>
+              {% endif %}
+              {% for lv in beat.levels %}
+              <div class="df-level" data-step data-level-panel="{{ loop.index0 }}" data-you="{{ lv.you | default(0) }}">
+                {% if lv.name %}<p class="df-level-name">{{ lv.name | mdi | safe }}</p>{% endif %}
+                <p class="df-level-text">{{ lv.text | mdi | safe }}</p>
+                {% if lv.they %}<p class="df-level-they"><span>{{ beat.they_label }}:</span> {{ lv.they | mdi | safe }}</p>{% endif %}
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        {% if beat.note %}<div class="df-note df-prose" data-step>{{ beat.note | md | safe }}</div>{% endif %}
+
+      {% elif beat.kind == "pairs" %}
+        <table class="df-pairs">
+          <thead>
+            <tr>
+              <th scope="col">{{ beat.left_label }}</th>
+              <th scope="col">{{ beat.right_label }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in beat.pairs %}
+            <tr class="{% if p.now %}is-now{% endif %}" style="--i: {{ loop.index0 }}">
+              <td>{{ p.left | mdi | safe }}</td>
+              <td>{{ p.right | mdi | safe }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+    </section>
+    {% endfor %}
+
+    {% if part.star %}
+    <section class="df-beat df-starbeat" id="p{{ pi }}-star" data-kind="star" data-part="{{ pi }}" data-star="{{ ns.n }}">
+      <p class="df-eyebrow">Star {{ ns.n }} of {{ ns.stars }}</p>
+      <div class="df-bigstar">{{ star_glyph() }}</div>
+      <h2 class="df-star-sentence" data-focus tabindex="-1">{{ part.star | mdi | safe }}</h2>
+      {% if part.handoff %}<p class="df-handoff">{{ part.handoff | mdi | safe }}</p>{% endif %}
+    </section>
+    {% endif %}
+    {% endfor %}
+
+    <!-- The constellation -->
+    <section class="df-beat df-end" id="end" data-kind="end" data-part="{{ j.parts | length }}" data-fig="none warm bloom">
+      <svg class="df-const-big" viewBox="0 -8 200 60" aria-hidden="true" focusable="false">
+        {% set ns.n = 0 %}
+        <polyline points="{% for part in j.parts %}{% if part.star %}{{ (10 + ns.n * step) | round(1) }},{{ ys[ns.n % 10] }} {% set ns.n = ns.n + 1 %}{% endif %}{% endfor %}" />
+        {% set ns.n = 0 %}
+        {% for part in j.parts %}{% if part.star %}
+        <g transform="translate({{ (10 + ns.n * step) | round(1) }},{{ ys[ns.n % 10] }})">
+          <circle r="9" fill="url(#df-g-amber)" />
+          <path d="M0,-6 L1,-1 L6,0 L1,1 L0,6 L-1,1 L-6,0 L-1,-1 Z" />
+          <text y="14">{{ ns.n + 1 }}</text>
+        </g>
+        {% set ns.n = ns.n + 1 %}{% endif %}{% endfor %}
+      </svg>
+      <p class="df-eyebrow">The constellation</p>
+      <h2 class="df-h" data-focus tabindex="-1">{{ j.end.heading | mdi | safe }}</h2>
+      <div class="df-prose">{{ j.end.body | md | safe }}</div>
+      {% set ns.n = 0 %}
+      <ol class="df-const-list">
+        {% for part in j.parts %}{% if part.star %}{% set ns.n = ns.n + 1 %}
+        <li>
+          <a href="#p{{ loop.index0 }}">
+            <span class="df-const-glyph">{{ star_glyph() }}</span>
+            <span class="df-const-part">{{ ns.n }} · {{ part.title | mdi | safe }}</span>
+            <span class="df-const-sentence">{{ part.star | mdi | safe }}</span>
+          </a>
+        </li>
+        {% endif %}{% endfor %}
+      </ol>
+      {% if j.end.links %}
+      <h3 class="df-deeper-h">{{ j.end.deeper_heading }}</h3>
+      <ul class="df-deeper">
+        {% for link in j.end.links %}
+        <li>
+          <a href="{{ link.href }}"><strong>{{ link.title }}</strong><span>{{ link.about }}</span></a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <p class="df-end-actions"><button type="button" class="button ghost" data-restart>{{ j.end.restart }}</button></p>
+    </section>
+  </div>
+
+  <nav class="df-bar" aria-label="Journey">
+    <div class="df-bar-inner">
+      <button type="button" class="df-back" data-back aria-label="Back"><span aria-hidden="true">←</span><span class="df-back-text">Back</span></button>
+      {%- set bstep = 180 / (ns.stars if ns.stars > 0 else 1) -%}
+      <div class="df-const" data-const>
+        <svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          {% set ns.n = 0 %}
+          {% for part in j.parts %}{% if part.star %}
+          {%- set x0 = (10 + ns.n * bstep) | round(1) -%}
+          {%- set y0 = ys[ns.n % 10] -%}
+          {%- set x1 = (10 + (ns.n + 1) * bstep) | round(1) -%}
+          {%- set y1 = ys[(ns.n + 1) % 10] -%}
+          <line class="df-const-base" x1="{{ x0 }}" y1="{{ y0 }}" x2="{{ x1 }}" y2="{{ y1 }}" />
+          <line class="df-const-done" data-seg="{{ loop.index0 }}" data-x0="{{ x0 }}" data-y0="{{ y0 }}" data-x1="{{ x1 }}" data-y1="{{ y1 }}" x1="{{ x0 }}" y1="{{ y0 }}" x2="{{ x0 }}" y2="{{ y0 }}" />
+          {% set ns.n = ns.n + 1 %}{% endif %}{% endfor %}
+        </svg>
+        <span class="df-const-origin" style="left: {{ ((10 + ns.stars * bstep) / 2) | round(2) }}%; top: {{ (ys[ns.stars % 10] / 40 * 100) | round(1) }}%"></span>
+        {% set ns.n = 0 %}
+        {% for part in j.parts %}{% if part.star %}
+        <a
+          class="df-const-star"
+          href="#p{{ loop.index0 }}"
+          data-star-link="{{ ns.n + 1 }}"
+          data-part-link="{{ loop.index0 }}"
+          style="left: {{ ((10 + ns.n * bstep) / 2) | round(2) }}%; top: {{ (ys[ns.n % 10] / 40 * 100) | round(1) }}%"
+          aria-label="Part {{ ns.n + 1 }}: {{ part.title }}"
+          title="{{ ns.n + 1 }} · {{ part.title }}"
+        ></a>
+        {% set ns.n = ns.n + 1 %}{% endif %}{% endfor %}
+        <span class="df-const-here" data-here aria-hidden="true"></span>
+      </div>
+      <button type="button" class="button primary df-next" data-next><span data-next-label>Continue</span> <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="df-util">
+      <a class="df-util-link" href="#start">{{ j.beginning | default("Beginning") }}</a>
+      <button type="button" class="df-util-link" data-reset data-confirm="{{ j.reset_confirm | default("Tap again to reset") }}">{{ j.reset | default("Reset") }}</button>
+    </div>
+  </nav>
+</main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="/static/js/journey.js?v={{ asset_version }}" defer></script>
+{% endblock %}

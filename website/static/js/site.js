@@ -282,3 +282,13 @@
     if (window.innerWidth > 620 && isOpen()) set(false);
   });
 })();
+
+// The featured nav link shimmers for a few seconds on load. Once that has
+// played, mark it settled so it only shimmers again while hovered.
+(function () {
+  var link = document.querySelector(".site-nav a.nav-feature");
+  if (!link) return;
+  link.addEventListener("animationend", function (e) {
+    if (e.animationName === "nav-shimmer") link.classList.add("is-settled");
+  });
+})();

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}{{ f.title }}: {{ f.kicker }} — {{ cfg.name }}{% endblock %}
+{% block description %}{{ f.lead }}{% endblock %}
+{% block body_class %}fm-body{% endblock %}
+{% block head %}
+    <!-- Draft: keep out of search results until it is published on purpose. -->
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/static/css/film.css?v={{ asset_version }}" />
+{% endblock %}
+
+{% block content %}
+<main class="fm" data-film data-audio="{{ f.audio }}" data-words="{{ f.lab.words }}" data-guesses="{{ f.lab.guesses | join('|') }}" data-quick="{{ f.lab.quick | join('|') }}">
+  <div class="fm-player" data-player>
+    <div class="fm-screen" data-screen>
+      <div class="fm-frame" data-frame>
+        <svg class="fm-stage" data-film-stage viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img"
+             aria-label="{{ f.title }}, an animated short film. The narration is written out below."></svg>
+
+        <div class="fm-card" data-card aria-hidden="true">
+          <p class="fm-card-eyebrow" data-card-eyebrow></p>
+          <p class="fm-card-text" data-card-text></p>
+        </div>
+        <p class="fm-question" data-question aria-hidden="true">{{ f.question }}</p>
+
+        <div class="fm-overlay fm-start" data-start>
+          <p class="fm-kicker">{{ f.kicker }}</p>
+          <h1 class="fm-title">{{ f.title }}</h1>
+          <p class="fm-lead">{{ f.lead }}</p>
+          <button class="button primary large" type="button" data-begin>{{ f.play }}</button>
+          <p class="fm-note">{{ f.note }}</p>
+          <p class="fm-note fm-turn">{{ f.turn }}</p>
+        </div>
+
+        <div class="fm-overlay fm-end" data-end hidden>
+          <div class="fm-end-actions">
+            <button class="button ghost large" type="button" data-replay>{{ f.replay }}</button>
+            <a class="button primary large" href="{{ f.explore_url }}">{{ f.explore }}</a>
+          </div>
+        </div>
+      </div>
+      <p class="fm-caption" data-caption aria-hidden="true"><span></span></p>
+    </div>
+
+    <div class="fm-controls" data-controls>
+      <button class="fm-btn fm-btn-play" type="button" data-play aria-label="Play">Play</button>
+      <input class="fm-seek" type="range" min="0" max="100" step="0.1" value="0" data-seek aria-label="Position in the film" />
+      <span class="fm-time" data-time>0:00 / 0:00</span>
+      <button class="fm-btn" type="button" data-voice aria-pressed="true">Voice</button>
+      <button class="fm-btn" type="button" data-cc aria-pressed="true">Captions</button>
+      <button class="fm-btn" type="button" data-full>Full screen</button>
+    </div>
+  </div>
+
+  <noscript><p class="fm-noscript">The film needs JavaScript to play. Its narration is written out below.</p></noscript>
+
+  <details class="fm-transcript">
+    <summary>{{ f.transcript }}</summary>
+    <ol data-lines>
+      {% for line in f.lines %}
+      <li data-at="{{ line.at }}">{{ line.text }}</li>
+      {% endfor %}
+    </ol>
+    <p class="fm-transcript-more"><a href="{{ f.explore_url }}">{{ f.explore }}</a></p>
+  </details>
+
+  <ul hidden data-cards>
+    {% for card in f.cards %}
+    <li data-at="{{ card.at }}" data-until="{{ card.until }}" data-star="{{ card.star }}" data-style="{{ card.style }}" data-eyebrow="{{ card.eyebrow }}">{{ card.text }}</li>
+    {% endfor %}
+  </ul>
+</main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="/static/js/film.js?v={{ asset_version }}" defer></script>
+{% endblock %}

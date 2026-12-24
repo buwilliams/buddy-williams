@@ -45,6 +45,8 @@ async fn main() {
         .route("/", get(routes::home))
         .route("/writings", get(routes::writings_index))
         .route("/writings/:slug", get(routes::essay))
+        .route("/desire-factory", get(routes::journey))
+        .route("/desire-factory/film", get(routes::film))
         .route("/consulting", get(routes::consulting))
         .route("/resume", get(routes::resume))
         .route("/healthz", get(|| async { "ok" }))

@@ -45,6 +45,20 @@ No Rust changes are needed for copy edits:
   one copy; the site rewrites their relative links/images at render time. Images
   live in `../assets/` and are served at `/assets/...`.
 
+- **`content/desire-factory.toml`** — every word of the Desire Factory
+  experience at `/desire-factory` (parts, screens, questions, star sentences).
+  The comment at the top of the file explains its shape. It is read on each
+  request, so copy edits show on refresh. Presentation lives in
+  `templates/journey.html`, `static/css/journey.css`, and `static/js/journey.js`.
+
+- **`content/desire-factory-film.toml`** — the words of the Desire Factory film
+  at `/desire-factory/film`: narration lines with the second each one starts,
+  title cards, and labels. Set `audio` there to play a recorded narration; until
+  then the browser's voice stands in. The pictures are drawn by
+  `static/js/film.js` (one SVG, every frame computed from the time), with
+  `templates/film.html` and `static/css/film.css`. Open `?t=120` to jump to a
+  second.
+
 ### Booking
 
 `scheduler_url` in `site.toml` is the "Book a free intro call" link. Drop in your
@@ -58,6 +72,8 @@ here, plus a pricing block — no rearchitecting.
 | `/`                | Home                             |
 | `/writings`        | Essay index (status badges)      |
 | `/writings/:slug`  | Essay reader (Markdown → HTML)   |
+| `/desire-factory`  | Desire Factory (stepped journey) |
+| `/desire-factory/film` | Desire Factory (short film)  |
 | `/consulting`      | The offer + booking              |
 | `/resume`          | Résumé PDF                       |
 | `/healthz`         | Health check (for Fly)           |

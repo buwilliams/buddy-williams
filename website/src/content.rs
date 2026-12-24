@@ -289,7 +289,14 @@ fn month_label((year, month, _): (i32, u8, u8)) -> String {
 pub fn asset_version(root: &Path) -> String {
     use std::hash::{Hash, Hasher};
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
-    for rel in ["static/css/site.css", "static/js/site.js"] {
+    for rel in [
+        "static/css/site.css",
+        "static/js/site.js",
+        "static/css/journey.css",
+        "static/js/journey.js",
+        "static/css/film.css",
+        "static/js/film.js",
+    ] {
         if let Ok(bytes) = std::fs::read(root.join(rel)) {
             bytes.hash(&mut hasher);
         }
@@ -297,10 +304,31 @@ pub fn asset_version(root: &Path) -> String {
     format!("{:x}", hasher.finish())
 }
 
+/// Load the Desire Factory experience (`content/desire-factory.toml`). It is
+/// passed to the template as loose data so screens can be added or reshaped by
+/// editing the TOML alone. Read per request, so copy edits show on refresh.
+pub fn load_journey(root: &Path) -> Result<minijinja::Value, BoxErr> {
+    let raw = std::fs::read_to_string(root.join("content/desire-factory.toml"))?;
+    let data: toml::Value = toml::from_str(&raw)?;
+    Ok(minijinja::Value::from_serialize(&data))
+}
+
+/// Load the Desire Factory film's words and cue times
+/// (`content/desire-factory-film.toml`). The pictures are drawn by
+/// `static/js/film.js`. Read per request, so copy edits show on refresh.
+pub fn load_film(root: &Path) -> Result<minijinja::Value, BoxErr> {
+    let raw = std::fs::read_to_string(root.join("content/desire-factory-film.toml"))?;
+    let data: toml::Value = toml::from_str(&raw)?;
+    Ok(minijinja::Value::from_serialize(&data))
+}
+
 /// Build the minijinja environment by loading every `*.html` in `templates/`.
 /// Templates are added as owned strings, keeping the environment `'static`.
 pub fn build_env(root: &Path) -> Result<minijinja::Environment<'static>, BoxErr> {
     let mut env = minijinja::Environment::new();
+    // Markdown for copy held in content TOML: `md` for paragraphs, `mdi` for one line.
+    env.add_filter("md", |s: String| crate::markdown::render_fragment(&s));
+    env.add_filter("mdi", |s: String| crate::markdown::render_inline(&s));
     let dir = root.join("templates");
     for entry in std::fs::read_dir(&dir)? {
         let path = entry?.path();
@@ -391,6 +419,49 @@ mod tests {
                 callout: None,
             })
             .to_vec()
+    }
+
+    /// The shipped Desire Factory copy must parse and render: a slip in the
+    /// TOML would otherwise only show up as a 500 on the live page.
+    #[test]
+    fn desire_factory_content_loads_and_renders() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let cfg = load_site(root).expect("site.toml");
+        let journey = load_journey(root).expect("desire-factory.toml");
+        let mut env = build_env(root).expect("templates");
+        env.add_global("asset_version", "test");
+        let html = env
+            .get_template("journey.html")
+            .and_then(|t| t.render(minijinja::context! { cfg => cfg, j => journey, page => "journey" }))
+            .expect("journey.html renders");
+        for id in ["id=\"start\"", "id=\"p0-1\"", "id=\"p1-star\"", "id=\"end\""] {
+            assert!(html.contains(id), "missing {id}");
+        }
+        // Markdown in the copy is rendered, not shown raw.
+        assert!(!html.contains("**"), "unrendered Markdown emphasis");
+    }
+
+    #[test]
+    fn desire_factory_film_loads_and_renders() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let cfg = load_site(root).expect("site.toml");
+        let raw = std::fs::read_to_string(root.join("content/desire-factory-film.toml")).expect("film toml");
+        let data: toml::Value = toml::from_str(&raw).expect("film toml parses");
+        let film = load_film(root).expect("desire-factory-film.toml");
+        let mut env = build_env(root).expect("templates");
+        env.add_global("asset_version", "test");
+        let html = env
+            .get_template("film.html")
+            .and_then(|t| t.render(minijinja::context! { cfg => cfg, f => film, page => "journey" }))
+            .expect("film.html renders");
+        for needle in ["data-film", "data-film-stage", "data-lines", "data-cards", "data-guesses=\"sand|milk|water\"", "data-quick=\"once upon a &gt; time|"] {
+            assert!(html.contains(needle), "missing {needle}");
+        }
+        // Narration lines are in time order, and every one reaches the page.
+        let lines = data["lines"].as_array().expect("lines");
+        let times: Vec<f64> = lines.iter().map(|l| l["at"].as_float().expect("at is a decimal")).collect();
+        assert!(times.windows(2).all(|w| w[0] < w[1]), "narration out of order");
+        assert_eq!(html.matches("<li data-at=").count(), lines.len() + data["cards"].as_array().expect("cards").len());
     }
 
     #[test]

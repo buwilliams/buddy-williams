@@ -1,0 +1,2025 @@
+/* Desire Factory — a stepped journey under the site's night sky.
+   Blue is reality as it is. Amber is reality as it is wanted.
+   Without JS the beats simply stack into one long readable page. */
+
+.df-body {
+  background: var(--night);
+}
+html.df-js .df-body:not([data-df-kind="end"]) .site-footer {
+  display: none;
+}
+/* The site header stays, but steps back: the journey's own button leads. */
+.df-body .site-header .nav-cta {
+  background: none;
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+  color: var(--text) !important;
+  font-weight: 700 !important;
+}
+
+.df {
+  --df-blue: #a9c8ff;
+  --df-amber: var(--amber);
+  --df-ink: #e9effc;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--df-header, 64px));
+  min-height: calc(100dvh - var(--df-header, 64px));
+  --sky-y: 0;
+  --sky-s: 1;
+}
+/* With JS on a screen of reasonable height, the page becomes one fixed frame:
+   the figure on top, the words scrolling in the middle, the bar at the foot.
+   The figure never leaves view and the words never run underneath it. */
+@media (min-height: 541px) {
+  html.df-js .df {
+    height: calc(100vh - var(--df-header, 64px));
+    height: calc(100dvh - var(--df-header, 64px));
+  }
+  html.df-js .df-beats {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(150, 180, 230, 0.28) transparent;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20px, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 20px, #000 calc(100% - 26px), transparent 100%);
+  }
+  html.df-js .df-bar {
+    position: static;
+    padding-top: 6px;
+    background: none;
+  }
+}
+
+/* ---------- Sky ---------- */
+.df-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--night);
+}
+.df-sky-img {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 130%;
+  background: url("/static/img/background.png") center bottom / cover no-repeat;
+  transform: translateY(calc(var(--sky-y) * 1%)) scale(var(--sky-s));
+  transition: transform 2.8s cubic-bezier(0.33, 0, 0.2, 1);
+  will-change: transform;
+}
+/* The view lifts off the horizon and travels outward, one step per part. */
+.df[data-depth="1"] { --sky-y: 7; --sky-s: 1.05; }
+.df[data-depth="2"] { --sky-y: 12; --sky-s: 1.11; }
+.df[data-depth="3"] { --sky-y: 16; --sky-s: 1.18; }
+.df[data-depth="4"] { --sky-y: 19; --sky-s: 1.27; }
+.df[data-depth="5"] { --sky-y: 21; --sky-s: 1.37; }
+.df[data-depth="6"] { --sky-y: 22; --sky-s: 1.48; }
+.df[data-depth="7"] { --sky-y: 22.5; --sky-s: 1.56; }
+.df[data-depth="8"] { --sky-y: 23; --sky-s: 1.62; }
+
+.df-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.df-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 46% at 74% 14%, rgba(246, 180, 110, 0.3), transparent 72%),
+    radial-gradient(90% 60% at 50% 110%, rgba(246, 180, 110, 0.12), transparent 70%);
+  opacity: 0;
+  transition: opacity 2.4s ease;
+}
+.df.is-warm .df-glow {
+  opacity: 1;
+}
+.df-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 10, 28, 0.42) 0%,
+    rgba(5, 10, 28, 0.7) 34%,
+    rgba(5, 10, 28, 0.86) 100%
+  );
+  transition: opacity 1.4s ease;
+}
+.df[data-kind="title"] .df-veil {
+  opacity: 0.74;
+}
+.df[data-kind="part"] .df-veil,
+.df[data-kind="star"] .df-veil {
+  opacity: 0.86;
+}
+
+/* ---------- The figure ---------- */
+.df-figure {
+  container-type: inline-size;
+  width: min(100% - 32px, 600px, 60vh);
+  margin: 0 auto;
+  padding-top: clamp(4px, 1.4vh, 16px);
+  flex: none;
+}
+html:not(.df-js) .df-figure {
+  display: none;
+}
+/* In a scene the figure can be the picture: it grows to fill the screen. */
+html.df-js .df-figure {
+  transition: width 1.1s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.df-figure.is-hero {
+  width: min(100% - 32px, 800px, 86vh);
+}
+/* When a scene brings its own picture, the figure steps back. */
+.df-figure.is-aside {
+  width: min(100% - 32px, 300px);
+  opacity: 0.75;
+}
+.df-figure.is-aside .fig-label {
+  opacity: 0;
+}
+.df-figure.is-hero .fig-label {
+  font-size: clamp(0.56rem, 2cqw, 0.86rem);
+}
+.df-figure.is-hero .fig-label em {
+  max-width: 16rem;
+  font-size: clamp(0.82rem, 2.3cqw, 1.06rem);
+}
+.df-figure-inner {
+  position: relative;
+  overflow: hidden;
+  height: calc(100cqw * 232 / 640);
+  transition:
+    height 1.1s cubic-bezier(0.3, 0, 0.2, 1),
+    opacity 0.8s ease;
+}
+.df-figure.has-mirror .df-figure-inner {
+  height: calc(100cqw * 322 / 640);
+}
+.df-figure.is-none .df-figure-inner {
+  height: 0;
+  opacity: 0;
+}
+.df-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fig-arc {
+  fill: none;
+  stroke: url(#df-g-path);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 2 8;
+  opacity: 0;
+  transition:
+    opacity 1s ease,
+    stroke-width 0.7s ease;
+}
+.has-path .fig-arc-main {
+  opacity: 0.9;
+}
+.has-solid .fig-arc-main {
+  stroke-dasharray: none;
+  stroke-width: 2.6;
+  opacity: 1;
+}
+.fig-arc-x {
+  stroke-dasharray: none;
+  stroke-width: 1.3;
+}
+.has-many .fig-arc-x {
+  opacity: 0.72;
+}
+.has-many .fig-arc-x.x2 { transition-delay: 0.25s; }
+.has-many .fig-arc-x.x3 { transition-delay: 0.5s; }
+
+/* A path that wanders: change with nothing wanted. */
+.fig-arc.fig-drift {
+  stroke: #8fb8ff;
+  stroke-dasharray: none;
+  stroke-width: 1.8;
+}
+.has-drift .fig-drift {
+  opacity: 0.85;
+}
+.fig-dot {
+  fill: #fff4e2;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px rgba(255, 217, 168, 0.95));
+  transition: opacity 0.8s ease;
+}
+.has-travel.has-path .fig-dot.d1 { opacity: 1; }
+.has-travel.has-solid .fig-dot.d2,
+.has-travel.has-solid .fig-dot.d3 { opacity: 0.85; }
+.has-travel.has-many .fig-dot.dx { opacity: 0.8; }
+.fig-dot.dd {
+  fill: #e4eeff;
+  filter: drop-shadow(0 0 5px rgba(160, 200, 255, 0.95));
+}
+.has-drift .fig-dot.dd { opacity: 1; }
+
+.fig-star {
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.has-is .fig-is,
+.has-wanted .fig-wanted,
+.has-many .fig-wx {
+  opacity: 1;
+}
+.has-many .fig-wx.x2 { transition-delay: 0.3s; }
+.has-many .fig-wx.x3 { transition-delay: 0.55s; }
+.fig-star .glow,
+.fig-star .spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 1.4s ease;
+}
+.fig-star .spark {
+  animation: df-twinkle 4.2s ease-in-out infinite;
+}
+.fig-wanted .spark,
+.fig-wx .spark {
+  fill: #ffe2bd;
+  animation-duration: 3.4s;
+}
+.fig-is .spark { fill: #eaf2ff; }
+.fig-is .core { fill: #fff; }
+.fig-wanted .core { fill: #fff6e8; }
+.fig-wx.x1 .spark { animation-delay: -1.1s; }
+.fig-wx.x2 .spark { animation-delay: -2.3s; }
+.fig-wx.x3 .spark { animation-delay: -0.5s; }
+
+.pulse-is .fig-is .glow,
+.pulse-wanted .fig-wanted .glow {
+  animation: df-pulse 1.9s ease-in-out infinite;
+}
+.pulse-path .fig-arc-main {
+  stroke-width: 3.2;
+}
+.has-warm .fig-wanted .glow,
+.has-warm .fig-wx .glow {
+  transform: scale(1.45);
+}
+
+.fig-horizon {
+  stroke: rgba(207, 224, 255, 0.34);
+  stroke-width: 1;
+  stroke-dasharray: 1 5;
+  opacity: 0;
+  transition: opacity 1s ease 0.2s;
+}
+.fig-reflect {
+  opacity: 0;
+  transition: opacity 1.4s ease 0.3s;
+}
+.has-mirror .fig-horizon { opacity: 1; }
+.has-mirror .fig-reflect { opacity: 0.58; }
+
+.fig-label {
+  position: absolute;
+  margin: 0;
+  font: 700 clamp(0.54rem, 2.2cqw, 0.7rem) / 1.3 var(--sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  pointer-events: none;
+}
+.fig-label em {
+  display: block;
+  margin-top: 3px;
+  max-width: 11.5rem;
+  font: italic 400 0.82rem / 1.3 var(--serif);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+  color: var(--df-ink);
+}
+.fig-label em:empty {
+  display: none;
+}
+.fig-label-is {
+  left: 2%;
+  top: calc(100cqw * 194 / 640);
+  color: var(--df-blue);
+}
+.fig-label-wanted {
+  right: 1.5%;
+  top: calc(100cqw * 106 / 640);
+  text-align: right;
+  color: var(--df-amber);
+}
+.fig-label-wanted em {
+  margin-left: auto;
+}
+.fig-label-path {
+  left: 47%;
+  top: calc(100cqw * 22 / 640);
+  transform: translateX(-50%);
+  text-align: center;
+}
+.fig-label-path em {
+  margin-inline: auto;
+}
+.fig-label-top,
+.fig-label-bottom {
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(0.5rem, 1.9cqw, 0.62rem);
+  color: rgba(207, 224, 255, 0.7);
+}
+.fig-label-top { top: calc(100cqw * 206 / 640); }
+.fig-label-bottom { top: calc(100cqw * 233 / 640); }
+.has-is .fig-label-is,
+.has-wanted .fig-label-wanted,
+.has-path .fig-label-path,
+.has-mirror .fig-label-top,
+.has-mirror .fig-label-bottom {
+  opacity: 1;
+}
+/* With many paths in play the centre is busy; the mirror captions move aside. */
+.has-mirror.has-many .fig-label-top,
+.has-mirror.has-many .fig-label-bottom {
+  left: 70%;
+}
+@container (max-width: 540px) {
+  .fig-label em {
+    display: none;
+  }
+}
+
+/* ---------- Beats ---------- */
+.df-beats {
+  flex: 1;
+  width: 100%;
+  padding: clamp(18px, 2.6vh, 28px) 0 30px;
+}
+.df-beat {
+  width: min(100% - 40px, 40rem);
+  margin: 0 auto 5.5rem;
+}
+html.df-js .df-beat {
+  display: none;
+  margin-bottom: 0;
+}
+html.df-js .df-beat.is-active {
+  display: block;
+  animation: df-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.df-beat :focus {
+  outline: none;
+}
+/* Headings take focus only so screen readers follow along; no ring needed. */
+.df-beat [data-focus]:focus-visible {
+  outline: none;
+}
+.df-beat :not([data-focus]):focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.df-eyebrow {
+  margin: 0 0 0.7rem;
+  font: 700 0.68rem / 1.3 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.df-h,
+.df-prompt {
+  margin: 0 0 1.1rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.45rem, 4.6vw, 1.95rem);
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+  color: #fff;
+  text-wrap: balance;
+}
+.df-prompt.is-small {
+  font-size: clamp(1.2rem, 3.8vw, 1.5rem);
+  margin-bottom: 0.85rem;
+}
+.df-h + .df-q .df-prompt {
+  color: var(--df-ink);
+}
+.df-prose {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2.9vw, 1.17rem);
+  line-height: 1.58;
+  color: var(--df-ink);
+}
+.df-prose p {
+  margin: 0 0 0.95em;
+}
+.df-prose p:last-child {
+  margin-bottom: 0;
+}
+.df-prose strong {
+  font-weight: 600;
+  color: #fff;
+}
+.df-prose em {
+  color: #fff;
+}
+.df-prose a {
+  color: var(--df-amber);
+}
+
+html:not(.df-js) .df-beat {
+  scroll-margin-top: 96px;
+}
+
+/* Scenes: a picture and one thought at a time */
+.df-beat.is-scene {
+  text-align: center;
+}
+.df-beat.is-scene .df-h {
+  margin-bottom: 0.9rem;
+  font-size: clamp(1.1rem, 3.2vw, 1.35rem);
+  color: var(--df-ink);
+}
+.df-steps {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 33rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.df-step {
+  font: 400 clamp(1.18rem, 3.7vw, 1.48rem) / 1.42 var(--serif);
+  color: #fff;
+  text-wrap: balance;
+}
+.df-step p {
+  margin: 0;
+}
+.df-step strong {
+  font-weight: 600;
+  color: #ffdcb0;
+}
+html.df-js .df-steps {
+  display: block;
+  min-height: 4.3em;
+}
+html.df-js .df-step {
+  display: none;
+}
+html.df-js .df-step.is-current {
+  display: block;
+  animation: df-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+/* Dots: every step in the part, grouped by screen */
+.df-pips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px 11px;
+  margin-top: 1.3rem;
+}
+.df-pips i {
+  display: flex;
+  gap: 4px;
+}
+.df-pips span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(170, 196, 240, 0.3);
+  transition: all 0.35s ease;
+}
+.df-pips span.is-done {
+  background: rgba(246, 180, 110, 0.6);
+}
+.df-pips span.is-on {
+  width: 15px;
+  border-radius: 5px;
+  background: var(--df-amber);
+}
+
+.df-art {
+  width: min(100%, 520px);
+  margin: 0 auto 1rem;
+}
+html:not(.df-js) .df-art {
+  display: none;
+}
+.df-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.df-art [data-from] {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.df-art [data-from].is-on {
+  opacity: 1;
+}
+.art-line {
+  fill: none;
+  stroke: var(--df-blue);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art-line.is-thin {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+/* The missing stair */
+.art-ghost {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-dasharray: 3 8;
+  stroke-linecap: round;
+}
+.df-art.s2 .art-ghost.is-on {
+  opacity: 0.3;
+}
+.art-foot {
+  transform: translate(447px, 66px);
+  transition: transform 0.9s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.df-art.s1 .art-foot {
+  transform: translate(532px, 30px);
+}
+.df-art.s2 .art-foot {
+  transform: translate(532px, 66px);
+  transition: transform 0.24s cubic-bezier(0.7, 0, 1, 0.6);
+}
+html.df-js .df-art.is-stairs.s2:not(.s3) svg {
+  animation: df-jolt 0.45s 0.22s;
+}
+
+/* Two kinds of gap */
+.art-gaps {
+  display: grid;
+  gap: 46px;
+  padding: 22px 0 28px;
+}
+.gap-row {
+  position: relative;
+  height: 30px;
+}
+.gap-row::before {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 50%;
+  border-top: 1px dashed rgba(170, 196, 240, 0.42);
+}
+.gap-dot {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  transition: left 1.2s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.gap-dot.is-is {
+  left: 18%;
+  background: radial-gradient(#fff 20%, #a9c8ff 70%);
+  box-shadow: 0 0 20px rgba(127, 176, 255, 0.85);
+}
+.gap-dot.is-ghost {
+  left: 82%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 2px dashed #fff;
+}
+.gap-dot.is-wanted {
+  left: 82%;
+  background: radial-gradient(#fff6e8 20%, #f6b46e 70%);
+  box-shadow: 0 0 22px rgba(246, 180, 110, 0.9);
+}
+.gap-dot i,
+.gap-row b {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 700 0.6rem / 1.2 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.gap-dot i {
+  top: calc(100% + 9px);
+  color: var(--muted);
+  transition: opacity 0.4s ease;
+}
+.gap-dot.is-wanted i {
+  color: var(--df-amber);
+}
+.gap-row b {
+  top: -16px;
+  color: #fff;
+}
+.df-art.s1 .is-a .is-ghost {
+  left: 18%;
+}
+.df-art.s1 .is-a .is-ghost i,
+.df-art.s2 .is-b .is-is i {
+  opacity: 0;
+}
+.df-art.s2 .is-b .is-is {
+  left: 82%;
+  transition-delay: 0.9s;
+}
+
+/* A picture nobody drew */
+.art-mono {
+  font: 600 24px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  fill: var(--df-blue);
+  letter-spacing: 1px;
+}
+.art-box {
+  fill: rgba(13, 26, 58, 0.6);
+  stroke: rgba(170, 196, 240, 0.5);
+  stroke-width: 1.5;
+}
+.art-q {
+  font: 500 64px var(--serif);
+  fill: var(--muted);
+  text-anchor: middle;
+}
+.art-grid path {
+  fill: none;
+  stroke: rgba(170, 196, 240, 0.34);
+  stroke-width: 1;
+}
+.art-disc {
+  transition:
+    fill 0.6s ease 0.3s,
+    stroke 0.6s ease 0.3s;
+}
+.art-disc.is-light {
+  fill: #eef4ff;
+}
+.art-disc.is-dark {
+  fill: #0a1430;
+  stroke: #9fb8e6;
+  stroke-width: 1.5;
+}
+.df-art.s2 .art-disc.is-flip {
+  fill: #eef4ff;
+  stroke: #eef4ff;
+}
+.art-guess {
+  fill: rgba(246, 180, 110, 0.24);
+  stroke: var(--df-amber);
+  stroke-width: 2;
+}
+
+/* A chain of stars: each one reached shows the next */
+.art-node {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.art-node.is-had,
+.art-node.is-wanted {
+  opacity: 1;
+}
+.art-node .glow {
+  transition: opacity 0.9s ease;
+}
+.art-node .glow.is-wanted,
+.art-node.is-wanted .glow.is-had {
+  opacity: 0;
+}
+.art-node.is-wanted .glow.is-wanted {
+  opacity: 1;
+}
+.art-node .spark {
+  fill: #eaf2ff;
+  transition: fill 0.9s ease;
+}
+.art-node text {
+  font: 700 21px var(--sans);
+  fill: var(--df-blue);
+  text-anchor: middle;
+  transition: fill 0.9s ease;
+}
+.art-node.is-wanted .spark {
+  fill: #ffe2bd;
+}
+.art-node.is-wanted text {
+  fill: var(--df-amber);
+}
+.art-link {
+  stroke: rgba(170, 196, 240, 0.5);
+  stroke-width: 1.5;
+}
+
+/* Guess the next word */
+.art-next {
+  padding: 14px 0 6px;
+  text-align: center;
+}
+.next-line {
+  margin: 0;
+  font: 500 clamp(1.35rem, 5.4vw, 2rem) / 1.3 var(--serif);
+  color: var(--df-ink);
+}
+.next-slot,
+.next-note,
+.blank-slot {
+  display: inline-grid;
+}
+.next-slot > *,
+.next-note > *,
+.blank-slot > * {
+  grid-area: 1 / 1;
+}
+.next-slot {
+  min-width: 3.4em;
+  border-bottom: 2px dashed rgba(170, 196, 240, 0.6);
+}
+.next-hidden {
+  color: var(--muted);
+}
+.next-guess {
+  color: var(--df-blue);
+  font-style: italic;
+}
+.next-truth,
+.blank-word {
+  font-weight: 600;
+  color: #ffdcb0;
+}
+.next-note {
+  justify-items: center;
+  margin: 0.85rem 0 0;
+  font: 700 0.62rem / 1.3 var(--sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.art-blanks li {
+  position: relative;
+}
+.blank-strike {
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: calc(50% - 0.3rem);
+  border-top: 2px solid var(--df-amber);
+}
+
+/* Two kinds of mind, side by side */
+.art-compare {
+  display: grid;
+  gap: 0.35rem;
+  padding: 4px 0;
+}
+.cmp-row {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(170, 196, 240, 0.16);
+  text-align: left;
+}
+.cmp-row span {
+  font: 400 clamp(0.92rem, 2.9vw, 1.04rem) / 1.3 var(--serif);
+  color: var(--df-ink);
+}
+.cmp-row b {
+  font: 500 clamp(1rem, 3.4vw, 1.28rem) / 1.2 var(--serif);
+}
+.cmp-row b.is-human {
+  color: var(--df-blue);
+}
+.cmp-row b.is-ai {
+  font-weight: 600;
+  color: #ffdcb0;
+}
+.cmp-row.is-head b {
+  font: 700 0.6rem / 1.3 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cmp-row.is-head b:last-child {
+  color: var(--df-amber);
+}
+.cmp-crowd {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 7px 0;
+  justify-items: center;
+  padding-top: 0.7rem;
+}
+.cmp-crowd i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffe2bd;
+  box-shadow: 0 0 8px rgba(246, 180, 110, 0.9);
+}
+html.df-js .cmp-crowd.is-on i {
+  animation: df-pop 0.5s ease-out both;
+}
+html.df-js .cmp-crowd.is-on i:nth-child(5n + 2) { animation-delay: 0.25s; }
+html.df-js .cmp-crowd.is-on i:nth-child(5n + 3) { animation-delay: 0.55s; }
+html.df-js .cmp-crowd.is-on i:nth-child(5n + 4) { animation-delay: 0.85s; }
+html.df-js .cmp-crowd.is-on i:nth-child(5n) { animation-delay: 1.15s; }
+
+/* Sentences with the next word missing */
+.art-blanks {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  text-align: left;
+}
+.art-blanks li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.1rem 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(170, 196, 240, 0.16);
+}
+.df-art .art-blanks li[data-from]:not(.is-on) {
+  display: none;
+}
+html.df-js .art-blanks li.is-on {
+  animation: df-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.blank-text {
+  font: 400 clamp(0.98rem, 3vw, 1.1rem) / 1.35 var(--serif);
+  color: var(--df-ink);
+}
+.blank-q {
+  font-weight: 400;
+  color: var(--muted);
+}
+.art-blanks em {
+  font: 700 0.6rem / 1.3 var(--sans);
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--df-amber);
+}
+.art-blanks.is-solo {
+  padding: 14px 0 6px;
+  text-align: center;
+}
+.art-blanks.is-solo li {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.art-blanks.is-solo .blank-text {
+  font-size: clamp(1.35rem, 5.4vw, 2rem);
+  font-weight: 500;
+}
+@media (max-width: 520px) {
+  .art-blanks li {
+    grid-template-columns: 1fr;
+  }
+  .blank-strike {
+    top: 0.72rem; /* the label wraps under the line here, so strike the line itself */
+  }
+}
+
+/* Shared by the star pictures */
+.art-spark {
+  fill: #eaf2ff;
+}
+.art-spark.is-amber {
+  fill: #ffe2bd;
+}
+.art-vertex {
+  fill: #eaf2ff;
+  filter: drop-shadow(0 0 4px rgba(160, 200, 255, 0.9));
+}
+.art-words text,
+.art-radial text,
+.art-minds text {
+  font: 700 20px var(--sans);
+  fill: var(--df-blue);
+  text-anchor: middle;
+}
+.art-radial text[text-anchor="end"] { text-anchor: end; }
+.art-radial text[text-anchor="start"] { text-anchor: start; }
+
+/* A sentence as a line of stars */
+.word-ring {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-dasharray: 3 6;
+}
+.art-words text.is-q { fill: var(--muted); }
+.art-words text.is-guess { font-style: italic; }
+.art-words text.is-truth { fill: var(--df-amber); }
+
+/* What one guess draws on */
+.art-radial .radial-center text {
+  fill: var(--df-amber);
+}
+html.df-js .df-art.is-radial.s4 [data-from] .art-spark {
+  animation: df-throb 2.2s ease-in-out infinite;
+}
+
+/* Two kinds of mind */
+.art-minds .minds-head {
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  fill: var(--muted);
+}
+.art-minds .minds-head.is-ai { fill: var(--df-amber); }
+.art-minds .minds-what {
+  font: 400 17px var(--serif);
+  fill: var(--muted);
+}
+.art-minds .minds-val {
+  font: 500 24px var(--serif);
+  fill: var(--df-blue);
+}
+.art-minds .minds-val.is-ai {
+  font-weight: 600;
+  fill: #ffdcb0;
+}
+html.df-js .minds-crowd.is-on path {
+  animation: df-fade 0.7s ease-out both;
+}
+html.df-js .minds-crowd.is-on path:nth-child(4n + 2) { animation-delay: 0.3s; }
+html.df-js .minds-crowd.is-on path:nth-child(4n + 3) { animation-delay: 0.6s; }
+html.df-js .minds-crowd.is-on path:nth-child(4n) { animation-delay: 0.9s; }
+
+/* A life, and the customs built around its length */
+.art-life {
+  padding: 18px 0 8px;
+}
+.life-bar {
+  display: flex;
+  width: 54%;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 9px;
+  transition: width 1.8s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.life-seg {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  overflow: hidden;
+  font: 700 0.6rem / 1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0a1430;
+  transition: flex-grow 1.8s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.life-seg.is-school { flex: 18 0 0; background: #cfe0ff; }
+.life-seg.is-work { flex: 45 0 0; background: #9fc0f5; }
+.life-seg.is-rest { flex: 17 0 0; background: #7fa4e0; }
+.life-seg.is-more {
+  flex: 0 0 0;
+  font-size: 1rem;
+  color: #fff4e2;
+  background: linear-gradient(90deg, rgba(246, 180, 110, 0.75), rgba(246, 180, 110, 0.12));
+}
+.df-art.s2 .life-bar {
+  width: 100%;
+}
+.df-art.s2 .life-seg.is-more {
+  flex-grow: 68;
+}
+.life-scale {
+  display: flex;
+  justify-content: space-between;
+  width: 54%;
+  margin-top: 9px;
+  font: 700 0.6rem / 1.2 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.df-art.s3 .life-seg:not(.is-more) {
+  color: rgba(10, 20, 48, 0.35);
+  transition: color 1s ease;
+}
+
+/* One desire, passed on through many minds */
+.tree-link {
+  fill: none;
+  stroke: rgba(170, 196, 240, 0.5);
+  stroke-width: 1.4;
+}
+.tree-link.is-stub {
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+.tree-node .spark,
+.tree-dot {
+  fill: #eaf2ff;
+}
+.tree-root .spark {
+  fill: #ffe2bd;
+}
+.art-tree text {
+  font: 700 20px var(--sans);
+  fill: var(--df-blue);
+}
+.art-tree text.is-left {
+  text-anchor: end;
+}
+.art-tree .tree-root text {
+  fill: var(--df-amber);
+}
+html.df-js .df-art.s3 .tree-dot,
+html.df-js .df-art.s3 .tree-node .spark {
+  animation: df-throb 2.2s ease-in-out infinite;
+}
+html.df-js .df-art.s3 .tree-dot:nth-of-type(2),
+html.df-js .df-art.s3 g:nth-of-type(4n) .spark {
+  animation-delay: -0.7s;
+}
+html.df-js .df-art.s3 .tree-dot:nth-of-type(3),
+html.df-js .df-art.s3 g:nth-of-type(4n + 2) .spark {
+  animation-delay: -1.4s;
+}
+
+/* Questions and choices */
+html.df-js .df-q {
+  display: none;
+}
+html.df-js .df-q.is-shown {
+  display: block;
+  animation: df-in 0.6s both;
+}
+.df-q + .df-q {
+  margin-top: 1.7rem;
+}
+.df-choices {
+  display: grid;
+  gap: 10px;
+}
+.df-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: rgba(13, 26, 58, 0.62);
+  color: var(--text);
+  font: 600 0.98rem / 1.35 var(--sans);
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.12s ease,
+    opacity 0.3s ease;
+}
+.df-choice:hover:not(:disabled) {
+  background: rgba(28, 48, 96, 0.8);
+  border-color: rgba(190, 212, 255, 0.6);
+  transform: translateY(-1px);
+}
+.df-choice:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+html.df-js .df-choice.is-dropped {
+  display: none;
+}
+.df-choice::after {
+  content: "";
+  flex: none;
+  font: 700 0.66rem / 1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.df-choice.is-picked {
+  opacity: 1;
+  border-color: var(--df-blue);
+  background: rgba(79, 143, 247, 0.2);
+}
+.df-choice.is-picked::after {
+  content: "your pick";
+  color: var(--df-blue);
+}
+.df-choice.is-answer {
+  opacity: 1;
+  border-color: var(--df-amber);
+  background: rgba(246, 180, 110, 0.13);
+}
+.df-choice.is-answer::after {
+  content: "★";
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  color: var(--df-amber);
+}
+.df-choice.is-answer.is-picked::after {
+  content: "★ your pick";
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+}
+.df-after {
+  margin: 0.8rem 0 0;
+  font: italic 400 1.04rem / 1.45 var(--serif);
+  color: var(--df-ink);
+}
+.df-after:empty {
+  display: none;
+}
+html.df-js .df-after {
+  display: none;
+}
+html.df-js .df-after.is-shown {
+  display: block;
+  animation: df-in 0.5s both;
+}
+.df-recall {
+  margin: -0.3rem 0 1.2rem;
+  padding: 12px 16px;
+  border-left: 2px solid var(--df-amber);
+  background: rgba(246, 180, 110, 0.08);
+  border-radius: 0 10px 10px 0;
+  font: 400 1rem / 1.4 var(--serif);
+  color: var(--df-ink);
+}
+.df-recall span {
+  display: block;
+  font: 700 0.64rem / 1.4 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--df-amber);
+}
+.df-recall:not(.is-shown) {
+  display: none;
+}
+.df-reveal {
+  margin-top: 1.5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+html.df-js .df-reveal {
+  display: none;
+}
+html.df-js .df-reveal.is-shown {
+  display: block;
+  animation: df-in 0.8s 0.15s both;
+}
+.df-reveal > p:first-child > strong:first-child {
+  color: var(--df-amber);
+}
+
+/* Arrival */
+.df-title {
+  padding-top: clamp(28px, 13vh, 150px);
+  text-align: center;
+}
+.df-title-h {
+  margin: 0 0 1.1rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.7rem, 11vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 2px 40px rgba(5, 10, 28, 0.8);
+}
+.df-title-lead {
+  max-width: 31rem;
+  margin: 0 auto 1.9rem;
+  font: 400 clamp(1.1rem, 3.2vw, 1.3rem) / 1.5 var(--serif);
+  color: var(--df-ink);
+  text-wrap: balance;
+}
+.df-title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.df-resume:not(.is-shown) {
+  display: none;
+}
+.df-title-note {
+  margin: 1.4rem 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* Part openers and stars */
+.df-partbeat,
+.df-starbeat {
+  padding-top: clamp(16px, 7vh, 80px);
+  text-align: center;
+}
+.df-starbeat {
+  padding-top: clamp(4px, 2.5vh, 40px);
+}
+.df-part-title {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 8vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: #fff;
+  text-wrap: balance;
+}
+.df-part-lead {
+  max-width: 29rem;
+  margin: 0 auto;
+  font: 400 clamp(1.1rem, 3.2vw, 1.28rem) / 1.5 var(--serif);
+  color: var(--df-ink);
+  text-wrap: balance;
+}
+.df-starbeat .df-eyebrow {
+  color: var(--df-amber);
+}
+.df-bigstar {
+  width: clamp(64px, 15vw, 96px);
+  margin: 0 auto 0.3rem;
+}
+.df-bigstar svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+html.df-js .df-starbeat.is-active .df-bigstar svg {
+  animation: df-star-arrive 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.df-star-sentence {
+  max-width: 34rem;
+  margin: 0 auto;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.45rem, 4.6vw, 2rem);
+  line-height: 1.24;
+  color: #ffdcb0;
+  text-wrap: balance;
+}
+.df-handoff {
+  max-width: 27rem;
+  margin: 1.2rem auto 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  font: italic 400 clamp(1.02rem, 3vw, 1.14rem) / 1.5 var(--serif);
+  color: var(--df-ink);
+  text-wrap: balance;
+}
+
+/* Examples: one pattern tried on several things */
+.df-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1.1rem 0 1.2rem;
+}
+html:not(.df-js) .df-tabs {
+  display: none;
+}
+.df-tab {
+  padding: 10px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(13, 26, 58, 0.62);
+  color: var(--text);
+  font: 600 0.92rem / 1.2 var(--sans);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+.df-tab:hover {
+  background: rgba(28, 48, 96, 0.8);
+}
+.df-tab[aria-pressed="true"] {
+  border-color: var(--df-amber);
+  background: rgba(246, 180, 110, 0.16);
+  color: #ffe6c7;
+}
+html.df-js .df-ex {
+  display: none;
+}
+html.df-js .df-ex.is-current {
+  display: block;
+  animation: df-in 0.5s both;
+}
+.df-ex-name {
+  margin: 1.4rem 0 0.6rem;
+  font: 600 1.1rem var(--serif);
+}
+html.df-js .df-ex-name {
+  display: none;
+}
+.df-pieces {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.df-piece {
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-left-width: 3px;
+  border-radius: 12px;
+  background: rgba(13, 26, 58, 0.6);
+  backdrop-filter: blur(6px);
+}
+.df-piece dt {
+  margin-bottom: 3px;
+  font: 700 0.64rem / 1.3 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.df-piece dd {
+  margin: 0;
+  font: 400 1.08rem / 1.4 var(--serif);
+  color: #fff;
+}
+.df-piece.is-is { border-left-color: var(--df-blue); }
+.df-piece.is-is dt { color: var(--df-blue); }
+.df-piece.is-wanted { border-left-color: var(--df-amber); }
+.df-piece.is-wanted dt { color: var(--df-amber); }
+.df-piece.is-path {
+  border-left-color: transparent;
+  border-image: linear-gradient(180deg, var(--df-blue), var(--df-amber)) 1;
+  border-image-slice: 0 0 0 1;
+  border-radius: 0 12px 12px 0;
+}
+.df-ex-note {
+  margin: 1rem 0 0;
+  font: 400 1.04rem / 1.5 var(--serif);
+  color: var(--df-ink);
+}
+@media (min-width: 720px) {
+  .df-pieces {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* Layers: the Contract, followed down one level at a time */
+.df-layers {
+  display: grid;
+  gap: 10px;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.df-layer {
+  margin-left: calc(var(--depth) * clamp(8px, 3vw, 26px));
+  padding: 13px 16px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--df-amber);
+  border-radius: 12px;
+  background: rgba(13, 26, 58, 0.62);
+  backdrop-filter: blur(6px);
+}
+.df-layer:nth-child(2) { border-left-color: #e9b98a; }
+.df-layer:nth-child(3) { border-left-color: #c7c0c4; }
+.df-layer:nth-child(n + 4) { border-left-color: var(--df-blue); }
+html.df-js .df-layer,
+html.df-js .df-note {
+  display: none;
+}
+html.df-js .df-layer.is-shown,
+html.df-js .df-note.is-shown {
+  display: block;
+  animation: df-in 0.6s both;
+}
+.df-layer-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 2px;
+}
+.df-layer-name {
+  font: 700 0.98rem var(--sans);
+  color: #fff;
+}
+.df-layer-tag {
+  font: 700 0.62rem var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.df-layer-q {
+  margin: 0 0 4px;
+  font: italic 400 1.02rem / 1.4 var(--serif);
+  color: var(--muted);
+}
+.df-layer-ex {
+  margin: 0;
+  font: 400 1.08rem / 1.45 var(--serif);
+  color: var(--df-ink);
+}
+.df-note {
+  margin-top: 1.4rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Dial: how much has to be spelled out */
+.df-dial {
+  margin-top: 1.2rem;
+  padding: 18px 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(13, 26, 58, 0.62);
+  backdrop-filter: blur(6px);
+}
+html:not(.df-js) .df-dial-control,
+html:not(.df-js) .df-dial-stack {
+  display: none;
+}
+.df-dial-label {
+  margin: 0 0 14px;
+  font: 700 0.66rem / 1.3 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.df-dial-track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
+  margin: 0 12px;
+}
+.df-dial-track::before,
+.df-dial-fill {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 4px;
+}
+.df-dial-track::before {
+  right: 0;
+  background: rgba(150, 180, 230, 0.24);
+}
+.df-dial-fill {
+  width: calc(var(--dial, 0) * 100%);
+  background: linear-gradient(90deg, var(--df-blue), var(--df-amber));
+  transition: width 0.5s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.df-pip {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  margin: 0 -22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.df-pip::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(170, 196, 240, 0.6);
+  background: var(--night-2);
+  transition: all 0.3s ease;
+}
+.df-pip.is-passed::before {
+  border-color: var(--df-amber);
+  background: var(--df-amber);
+}
+.df-pip.is-current::before {
+  inset: 8px;
+  border-color: #ffe2bd;
+  background: var(--df-amber);
+  box-shadow: 0 0 0 6px rgba(246, 180, 110, 0.2), 0 0 22px rgba(246, 180, 110, 0.7);
+}
+.df-dial-ends {
+  display: flex;
+  justify-content: space-between;
+  margin: 2px 0 0;
+  font: 600 0.72rem var(--sans);
+  color: var(--muted);
+}
+.df-dial-body {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+.df-dial-stack {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.df-dial-layer {
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(169, 200, 255, 0.4);
+  background: rgba(79, 143, 247, 0.16);
+  color: var(--df-blue);
+  font: 700 0.9rem / 1.2 var(--sans);
+  transition:
+    background 0.45s ease,
+    border-color 0.45s ease,
+    color 0.45s ease;
+}
+.df-dial-layer.is-you {
+  border-color: rgba(246, 180, 110, 0.7);
+  background: rgba(246, 180, 110, 0.2);
+  color: #ffdcb0;
+}
+.df-dial-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 10px;
+  font: 700 0.64rem / 1.3 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+html:not(.df-js) .df-dial-legend {
+  display: none;
+}
+.df-dial-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 3px;
+  background: currentColor;
+}
+.df-dial-legend .is-you { color: var(--df-amber); }
+.df-dial-legend .is-they { color: var(--df-blue); }
+.df-level {
+  margin-bottom: 1rem;
+}
+html.df-js .df-level {
+  display: none;
+  margin: 0;
+}
+html.df-js .df-level.is-current {
+  display: block;
+  animation: df-in 0.45s both;
+}
+.df-level-name {
+  margin: 0 0 6px;
+  font: 700 0.66rem / 1.3 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--df-amber);
+}
+.df-dial-body.is-plain {
+  grid-template-columns: 1fr;
+  min-height: 6.2rem;
+}
+.df-dial-body.is-plain .df-level-text {
+  font-size: clamp(1.12rem, 3.2vw, 1.3rem);
+}
+.df-level-text {
+  margin: 0 0 6px;
+  font: 400 1.1rem / 1.45 var(--serif);
+  color: #fff;
+}
+.df-level-they {
+  margin: 0;
+  font: 400 1rem / 1.45 var(--serif);
+  color: var(--df-ink);
+}
+.df-level-they span {
+  color: var(--df-blue);
+  font: 700 0.64rem var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@media (min-width: 620px) {
+  .df-dial-body:not(.is-plain) {
+    grid-template-columns: 11.5rem 1fr;
+    align-items: start;
+  }
+}
+
+/* Pairs: each technology and the shortage it answered */
+.df-pairs {
+  width: 100%;
+  margin-top: 1.2rem;
+  border-collapse: collapse;
+  font-family: var(--serif);
+}
+.df-pairs th {
+  padding: 0 12px 8px 0;
+  text-align: left;
+  font: 700 0.64rem / 1.3 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.df-pairs td {
+  padding: 9px 12px 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 1.08rem;
+  line-height: 1.35;
+  vertical-align: top;
+  color: var(--df-ink);
+}
+.df-pairs td:first-child {
+  width: 42%;
+  color: var(--df-blue);
+  font-weight: 500;
+}
+.df-pairs tr.is-now td {
+  color: #ffdcb0;
+}
+.df-pairs tr.is-now td:first-child {
+  color: var(--df-amber);
+}
+html.df-js .df-beat.is-active .df-pairs tbody tr {
+  animation: df-in 0.6s calc(0.25s + var(--i) * 0.16s) both;
+}
+
+/* The constellation */
+.df-end {
+  padding-top: clamp(8px, 3vh, 36px);
+}
+.df-const-big {
+  display: block;
+  width: min(100%, 30rem);
+  margin: 0 auto 1.4rem;
+  overflow: visible;
+}
+.df-const-big polyline {
+  fill: none;
+  stroke: rgba(246, 180, 110, 0.5);
+  stroke-width: 0.5;
+}
+.df-const-big path {
+  fill: #ffe2bd;
+}
+.df-const-big text {
+  fill: var(--muted);
+  font: 700 4.6px var(--sans);
+  text-anchor: middle;
+}
+.df-const-list {
+  display: grid;
+  gap: 10px;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.df-const-list a {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 12px;
+  align-items: center;
+  padding: 12px 16px 13px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(13, 26, 58, 0.6);
+  backdrop-filter: blur(6px);
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+.df-const-list a:hover {
+  border-color: rgba(246, 180, 110, 0.6);
+  background: rgba(28, 48, 96, 0.72);
+}
+.df-const-glyph {
+  grid-row: span 2;
+}
+.df-const-glyph svg {
+  display: block;
+  width: 44px;
+  overflow: visible;
+}
+.df-const-part {
+  font: 700 0.64rem / 1.3 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--df-amber);
+}
+.df-const-sentence {
+  font: 400 1.08rem / 1.4 var(--serif);
+  color: #fff;
+}
+.df-deeper-h {
+  margin: 2.4rem 0 0.8rem;
+  font: 700 0.68rem var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.df-deeper {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.df-deeper a {
+  display: block;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+.df-deeper strong {
+  display: block;
+  font: 500 1.12rem / 1.3 var(--serif);
+  color: #fff;
+}
+.df-deeper a:hover strong {
+  color: var(--df-amber);
+}
+.df-deeper span {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.df-end-actions {
+  margin: 1.8rem 0 1rem;
+}
+html:not(.df-js) .df-end-actions {
+  display: none;
+}
+
+/* ---------- Bottom bar ---------- */
+.df-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  padding: 26px 20px max(14px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(5, 10, 28, 0), rgba(5, 10, 28, 0.92) 46%);
+  pointer-events: none;
+}
+html:not(.df-js) .df-bar {
+  display: none;
+}
+.df-bar-inner {
+  display: grid;
+  grid-template-columns: auto minmax(96px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  pointer-events: auto;
+}
+.df-back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: 600 0.92rem var(--sans);
+  cursor: pointer;
+}
+.df-back:hover {
+  color: var(--text);
+}
+.df-next {
+  justify-self: end;
+  white-space: nowrap;
+  min-height: 48px;
+  padding-inline: 24px;
+  font-size: 1rem;
+}
+.df-back[hidden],
+.df-next[hidden] {
+  display: none;
+}
+.df-util {
+  display: flex;
+  justify-content: center;
+  gap: 1.4rem;
+  margin-top: 2px;
+  pointer-events: auto;
+}
+.df-util-link {
+  min-height: 30px;
+  padding: 6px 8px;
+  border: 0;
+  background: none;
+  font: 700 0.6rem / 1.5 var(--sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(170, 196, 240, 0.62);
+  cursor: pointer;
+}
+.df-util-link:hover,
+.df-util-link.is-armed {
+  color: var(--df-amber);
+}
+.df-bar.is-quiet .df-util {
+  visibility: hidden;
+}
+.df-bar.is-quiet .df-const {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The six stars, joined as they are earned */
+.df-const {
+  position: relative;
+  width: min(100%, 210px);
+  min-width: 96px;
+  justify-self: center;
+  height: 40px;
+  transition: opacity 0.6s ease;
+}
+.df-const svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.df-const line {
+  fill: none;
+  stroke-width: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.df-const-base {
+  stroke: rgba(170, 196, 240, 0.3);
+}
+.df-const-done {
+  stroke: var(--df-amber);
+  stroke-width: 2;
+}
+.df-const-origin {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: rgba(170, 196, 240, 0.55);
+}
+.df-const-here {
+  position: absolute;
+  z-index: 2;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16), 0 0 14px rgba(207, 224, 255, 0.95);
+  pointer-events: none;
+  transition:
+    left 0.6s cubic-bezier(0.3, 0, 0.2, 1),
+    top 0.6s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.df-const-star {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+}
+.df-const-star::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  background: rgba(170, 196, 240, 0.55);
+  transition: all 0.5s ease;
+}
+.df-const-star.is-earned::before {
+  inset: 11px;
+  background: var(--df-amber);
+  box-shadow: 0 0 12px rgba(246, 180, 110, 0.9);
+}
+@media (max-width: 520px) {
+  .df-back-text {
+    display: none;
+  }
+  .df-back {
+    padding: 0 12px;
+    font-size: 1.15rem;
+  }
+  .df-next {
+    padding-inline: 16px;
+    font-size: 0.95rem;
+  }
+  .df-bar {
+    padding-inline: 14px;
+  }
+  .df-bar-inner {
+    gap: 6px;
+    grid-template-columns: auto minmax(60px, 1fr) auto;
+  }
+  .df-const {
+    min-width: 60px;
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes df-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes df-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes df-pop {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes df-throb {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes df-jolt {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(7px); }
+  55% { transform: translateY(-3px); }
+  80% { transform: translateY(2px); }
+}
+@keyframes df-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.8) rotate(8deg); opacity: 0.78; }
+}
+@keyframes df-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.6); }
+}
+@keyframes df-star-arrive {
+  0% { opacity: 0; transform: scale(0.2) rotate(-40deg); }
+  60% { opacity: 1; transform: scale(1.15) rotate(6deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .df-sky-img,
+  .df-figure-inner,
+  .df-glow,
+  .df-veil,
+  .fig-arc,
+  .fig-star,
+  .fig-star .glow,
+  .fig-star .spark,
+  .fig-label,
+  .fig-reflect {
+    transition: none !important;
+  }
+  .df-figure,
+  .df-art *,
+  .df-art [data-from] {
+    transition: none !important;
+  }
+  .df-beat,
+  .df-beat *,
+  .fig-star .spark,
+  .fig-star .glow {
+    animation: none !important;
+  }
+  .fig-dot {
+    display: none;
+  }
+}

@@ -113,6 +113,61 @@ p {
 .site-nav a.is-active {
   color: var(--text);
 }
+/* A featured link, in the theme's amber so it stands out from the plain ones */
+.site-nav a.nav-feature {
+  color: var(--amber);
+}
+.site-nav a.nav-feature:hover,
+.site-nav a.nav-feature.is-active {
+  color: #ffd9ad;
+}
+/* A band of light runs through the letters: for a few seconds when the page
+   opens, and again for as long as the link is hovered. At rest the text is
+   plain amber, because the visible half of the gradient is all amber. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .site-nav a.nav-feature,
+  .site-nav a.nav-feature:hover,
+  .site-nav a.nav-feature.is-active {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(
+      90deg,
+      var(--amber) 0%,
+      var(--amber) 50%,
+      #ffe9c9 62%,
+      #a9c8ff 75%,
+      #ffe9c9 88%,
+      var(--amber) 100%
+    );
+    background-size: 200% 100%;
+    background-position: 0% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: nav-shimmer 1.8s linear 0.6s 2;
+  }
+  .site-nav a.nav-feature.is-settled {
+    animation: none;
+  }
+  .site-nav a.nav-feature:hover,
+  .site-nav a.nav-feature:focus-visible {
+    animation: nav-shimmer-hover 1.8s linear infinite;
+  }
+}
+@keyframes nav-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: 0% 0; }
+}
+@keyframes nav-shimmer-hover {
+  from { background-position: 200% 0; }
+  to { background-position: 0% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-nav a.nav-feature,
+  .site-nav a.nav-feature:hover,
+  .site-nav a.nav-feature:focus-visible {
+    animation: none;
+  }
+}
 .nav-cta {
   padding: 9px 16px;
   border-radius: 999px;
@@ -1191,6 +1246,9 @@ p {
     display: block;
     padding: 12px 4px;
     font-size: 1.05rem;
+  }
+  .site-header.has-menu .site-nav a.nav-feature {
+    align-self: flex-start; /* keep the gradient the width of the words */
   }
   .site-header.has-menu .site-nav a.nav-cta {
     margin-top: 10px;

@@ -136,6 +136,45 @@ pub async fn essay(State(state): State<AppState>, Path(slug): Path<String>) -> R
     )
 }
 
+/// `/desire-factory`: the stepped Desire Factory experience.
+pub async fn journey(State(state): State<AppState>) -> Response {
+    let journey = match crate::content::load_journey(&state.root) {
+        Ok(j) => j,
+        Err(err) => {
+            tracing::error!("content/desire-factory.toml failed to load: {err:#}");
+            return (StatusCode::INTERNAL_SERVER_ERROR, "internal error").into_response();
+        }
+    };
+    render(
+        &state,
+        "journey.html",
+        context! {
+            cfg => &*state.cfg,
+            j => journey,
+            page => "journey",
+        },
+    )
+}
+
+pub async fn film(State(state): State<AppState>) -> Response {
+    let film = match crate::content::load_film(&state.root) {
+        Ok(f) => f,
+        Err(err) => {
+            tracing::error!("content/desire-factory-film.toml failed to load: {err:#}");
+            return (StatusCode::INTERNAL_SERVER_ERROR, "internal error").into_response();
+        }
+    };
+    render(
+        &state,
+        "film.html",
+        context! {
+            cfg => &*state.cfg,
+            f => film,
+            page => "journey",
+        },
+    )
+}
+
 pub async fn consulting(State(state): State<AppState>) -> Response {
     render(
         &state,

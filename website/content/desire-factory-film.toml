@@ -1,0 +1,180 @@
+# Desire Factory, the film (/desire-factory/film).
+#
+# The words are here; the pictures are drawn by static/js/film.js. Each
+# narration line starts at `at` (seconds into the film). The scenes are timed in
+# film.js, so if a line moves a long way, move its scene there too. In the
+# browser console, `__film.cues` lists the times the scenes expect.
+#
+# `audio` is empty while the narrator is a stand-in computer voice. To use a
+# recording, put the file under static/ and set, for example,
+# audio = "/static/audio/desire-factory.mp3". The film then follows the
+# recording's clock, and the `at` times should match where each line is spoken.
+
+title = "Desire Factory"
+kicker = "A short film"
+lead = "Three ideas: what intelligence is (prediction), what it is for (shaping reality), and the desire factory (abundant intelligence)."
+play = "Play the film"
+replay = "Watch again"
+explore = "Explore the ideas step by step"
+explore_url = "/desire-factory"
+note = "Draft. The narrator is a stand-in computer voice for now. About four minutes."
+turn = "On a phone, turn it sideways and go full screen."
+transcript = "Read the narration"
+question = "What do you want?"
+audio = ""
+
+# The machine learning to guess the next word, in scene 7. First it guesses
+# slowly and wrongly (`guesses`, the last one is right); then quickly and
+# rightly (`quick`, each written "start of a sentence > its next word").
+[lab]
+words = "a glass of"
+guesses = ["sand", "milk", "water"]
+quick = [
+  "once upon a > time",
+  "two plus two is > four",
+  "the sun rises in the > east",
+  "water freezes into > ice",
+  "after night comes > day",
+  "seeds grow into > trees",
+  "the Moon goes around the > Earth",
+  "a mother loves her > child",
+]
+
+# Title cards. `star` lights one of the three idea stars (0 lights none).
+# `style = "name"` is the larger, plainer card used to name the desire factory.
+[[cards]]
+at = 61.7
+until = 67.2
+star = 1
+style = ""
+eyebrow = "Idea 1: What intelligence is"
+text = "Prediction"
+
+[[cards]]
+at = 88.5
+until = 94.0
+star = 2
+style = ""
+eyebrow = "Idea 2: What intelligence is for"
+text = "Shaping reality"
+
+[[cards]]
+at = 124.4
+until = 130.0
+star = 0
+style = "name"
+eyebrow = ""
+text = "The desire factory"
+
+[[cards]]
+at = 174.3
+until = 180.8
+star = 3
+style = ""
+eyebrow = "Idea 3: The desire factory"
+text = "Abundant intelligence"
+
+# Narration.
+[[lines]]
+at = 1.2
+text = "This is a story about human and artificial intelligence and how it forms what we'll learn to call the desire factory."
+
+[[lines]]
+at = 13.0
+text = "It's the middle of the night, and you want a glass of water."
+
+[[lines]]
+at = 35.0
+text = "There. Did you feel that?"
+
+[[lines]]
+at = 41.2
+text = "You crossed a dark house without seeing it, because your mind was a step ahead of you the whole way."
+
+[[lines]]
+at = 50.6
+text = "It guesses what comes next, and corrects when it's wrong."
+
+[[lines]]
+at = 57.3
+text = "That jolt was a correction."
+
+[[lines]]
+at = 61.2
+text = "This is what intelligence is: prediction."
+
+[[lines]]
+at = 77.6
+text = "A moment ago the world was one way and you wanted it another."
+
+[[lines]]
+at = 83.8
+text = "Your mind found the way across."
+
+[[lines]]
+at = 88.0
+text = "That is what intelligence is for: shaping reality."
+
+[[lines]]
+at = 95.3
+text = "You didn't get that water alone."
+
+[[lines]]
+at = 99.8
+text = "It came through thousands of minds, each wanting something, guessing, and correcting."
+
+[[lines]]
+at = 109.8
+text = "That is how we built cities, and medicine, and the way to the Moon."
+
+[[lines]]
+at = 123.4
+text = "I call it the desire factory: minds, turning what is wanted into what is."
+
+[[lines]]
+at = 132.8
+text = "It has only ever been short of one thing."
+
+[[lines]]
+at = 137.8
+text = "Minds."
+
+[[lines]]
+at = 143.3
+text = "So we built a machine to do the one thing every mind does: guess what comes next, and correct."
+
+[[lines]]
+at = 152.8
+text = "We gave it the trait at the core of ourselves."
+
+[[lines]]
+at = 157.8
+text = "It learns in weeks what takes us decades, and it can be copied in minutes."
+
+[[lines]]
+at = 173.8
+text = "For the first time, intelligence is abundant."
+
+[[lines]]
+at = 184.3
+text = "So much of what we hold right was made for a world of not enough."
+
+[[lines]]
+at = 192.3
+text = "When there is enough, the hardest questions aren't answered. They disappear."
+
+[[lines]]
+at = 205.3
+text = "Expect less sickness, and lives longer than any custom was built for."
+
+[[lines]]
+at = 218.3
+text = "And in time, expect to change what we are."
+
+[[lines]]
+at = 231.8
+text = "It began with a glass of water in the dark."
+
+[[lines]]
+at = 237.8
+text = "So look up. What do you want?"
