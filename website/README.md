@@ -45,14 +45,6 @@ No Rust changes are needed for copy edits:
   one copy; the site rewrites their relative links/images at render time. Images
   live in `../assets/` and are served at `/assets/...`.
 
-- **`content/desire-factory.toml`** — the words around the Desire Factory short
-  film at `/desire-factory`: the heading, the written narration, and the essays
-  to read next. It is read on each request, so copy edits show on refresh. The
-  film itself is a video, `static/film/desire-factory.mp4`, with its poster and
-  captions beside it; the page is `templates/film.html` and
-  `static/css/film.css`. The film is produced from `../film/desire-factory/`
-  (see the README there).
-
 ### Booking
 
 `scheduler_url` in `site.toml` is the "Book a free intro call" link. Drop in your
@@ -66,8 +58,6 @@ here, plus a pricing block — no rearchitecting.
 | `/`                | Home                             |
 | `/writings`        | Essay index (status badges)      |
 | `/writings/:slug`  | Essay reader (Markdown → HTML)   |
-| `/desire-factory`  | Desire Factory (short film)      |
-| `/desire-factory/film` | Redirects to `/desire-factory` |
 | `/consulting`      | The offer + booking              |
 | `/resume`          | Résumé PDF                       |
 | `/healthz`         | Health check (for Fly)           |

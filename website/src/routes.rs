@@ -6,7 +6,7 @@ use axum::{
     body::Body,
     extract::{Path, Query, State},
     http::{header, StatusCode},
-    response::{Html, IntoResponse, Redirect, Response},
+    response::{Html, IntoResponse, Response},
 };
 use minijinja::{context, Environment, Value};
 use serde::Deserialize;
@@ -134,32 +134,6 @@ pub async fn essay(State(state): State<AppState>, Path(slug): Path<String>) -> R
             page => "writings",
         },
     )
-}
-
-/// `/desire-factory`: the stepped Desire Factory experience.
-/// `/desire-factory`: the short film, with its narration written out below it.
-pub async fn film(State(state): State<AppState>) -> Response {
-    let film = match crate::content::load_film(&state.root) {
-        Ok(f) => f,
-        Err(err) => {
-            tracing::error!("content/desire-factory.toml failed to load: {err:#}");
-            return (StatusCode::INTERNAL_SERVER_ERROR, "internal error").into_response();
-        }
-    };
-    render(
-        &state,
-        "film.html",
-        context! {
-            cfg => &*state.cfg,
-            f => film,
-            page => "film",
-        },
-    )
-}
-
-/// The film used to live at `/desire-factory/film`; send old links to it.
-pub async fn film_moved() -> Redirect {
-    Redirect::temporary("/desire-factory")
 }
 
 pub async fn consulting(State(state): State<AppState>) -> Response {

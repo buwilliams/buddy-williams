@@ -283,20 +283,13 @@ fn month_label((year, month, _): (i32, u8, u8)) -> String {
     format!("{} {year}", MONTHS[month as usize - 1])
 }
 
-/// A short hash of the CSS, JS and film files, appended to asset URLs as `?v=...`.
+/// A short hash of the CSS + JS contents, appended to asset URLs as `?v=...`.
 /// Each deploy with changed assets gets a new value, so Cloudflare's edge cache
 /// (which caches static files) serves the new file instead of a stale one.
 pub fn asset_version(root: &Path) -> String {
     use std::hash::{Hash, Hasher};
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
-    for rel in [
-        "static/css/site.css",
-        "static/js/site.js",
-        "static/css/film.css",
-        "static/film/desire-factory.mp4",
-        "static/film/desire-factory-poster.jpg",
-        "static/film/desire-factory.vtt",
-    ] {
+    for rel in ["static/css/site.css", "static/js/site.js"] {
         if let Ok(bytes) = std::fs::read(root.join(rel)) {
             bytes.hash(&mut hasher);
         }
@@ -304,22 +297,10 @@ pub fn asset_version(root: &Path) -> String {
     format!("{:x}", hasher.finish())
 }
 
-/// Load the words around the Desire Factory film (`content/desire-factory.toml`):
-/// headings, the written narration, and the essays to read next. The film itself
-/// is a video under `static/film/`. Read per request, so copy edits show on refresh.
-pub fn load_film(root: &Path) -> Result<minijinja::Value, BoxErr> {
-    let raw = std::fs::read_to_string(root.join("content/desire-factory.toml"))?;
-    let data: toml::Value = toml::from_str(&raw)?;
-    Ok(minijinja::Value::from_serialize(&data))
-}
-
 /// Build the minijinja environment by loading every `*.html` in `templates/`.
 /// Templates are added as owned strings, keeping the environment `'static`.
 pub fn build_env(root: &Path) -> Result<minijinja::Environment<'static>, BoxErr> {
     let mut env = minijinja::Environment::new();
-    // Markdown for copy held in content TOML: `md` for paragraphs, `mdi` for one line.
-    env.add_filter("md", |s: String| crate::markdown::render_fragment(&s));
-    env.add_filter("mdi", |s: String| crate::markdown::render_inline(&s));
     let dir = root.join("templates");
     for entry in std::fs::read_dir(&dir)? {
         let path = entry?.path();
@@ -410,55 +391,6 @@ mod tests {
                 callout: None,
             })
             .to_vec()
-    }
-
-    /// The Desire Factory page must render, and everything it points at must
-    /// ship with it: a missing video or captions file would otherwise only show
-    /// up as a broken player on the live page.
-    #[test]
-    fn desire_factory_film_loads_and_renders() {
-        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-        let cfg = load_site(root).expect("site.toml");
-        let raw = std::fs::read_to_string(root.join("content/desire-factory.toml")).expect("film toml");
-        let data: toml::Value = toml::from_str(&raw).expect("film toml parses");
-        let film = load_film(root).expect("desire-factory.toml");
-        let mut env = build_env(root).expect("templates");
-        env.add_global("asset_version", "test");
-        let html = env
-            .get_template("film.html")
-            .and_then(|t| t.render(minijinja::context! { cfg => cfg, f => film, page => "film" }))
-            .expect("film.html renders");
-        for needle in ["<video", "<track kind=\"captions\"", " default />", "type=\"video/mp4\"", "noindex"] {
-            assert!(html.contains(needle), "missing {needle}");
-        }
-        for key in ["video", "poster", "captions"] {
-            let url = data[key].as_str().expect("a path");
-            // minijinja writes "/" as "&#x2f;" inside attributes.
-            assert!(html.contains(&url.replace('/', "&#x2f;")), "{key} is not on the page");
-            let file = root.join(url.trim_start_matches('/'));
-            assert!(file.is_file(), "{key} file is missing: {}", file.display());
-        }
-        // Every narration line is written out, and the captions say the same words.
-        let lines = data["lines"].as_array().expect("lines");
-        let links = data["links"].as_array().expect("links");
-        assert_eq!(html.matches("<li>").count(), lines.len() + links.len());
-        let captions = std::fs::read_to_string(root.join("static/film/desire-factory.vtt")).expect("captions");
-        let squash = |s: &str| s.split_whitespace().collect::<Vec<_>>().join(" ");
-        let spoken = squash(
-            &captions
-                .lines()
-                .filter(|l| !l.is_empty() && !l.contains("-->") && *l != "WEBVTT")
-                .collect::<Vec<_>>()
-                .join(" "),
-        );
-        let written = squash(&lines.iter().map(|l| l.as_str().expect("text")).collect::<Vec<_>>().join(" "));
-        assert_eq!(spoken, written, "captions and written narration differ");
-        // Essay links point at essays that exist.
-        for link in links {
-            let href = link["href"].as_str().expect("href");
-            let slug = href.strip_prefix("/writings/").expect("an essay link");
-            assert!(root.join("../essays").join(format!("{slug}.md")).is_file(), "no essay for {href}");
-        }
     }
 
     #[test]

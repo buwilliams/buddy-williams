@@ -273,27 +273,6 @@ pub fn render(md: &str, ctx: &RewriteCtx) -> Rendered {
     Rendered { html: out, toc }
 }
 
-/// Render a short Markdown fragment (copy from a content TOML file) to HTML:
-/// paragraphs, emphasis, links, smart punctuation. No link rewriting or TOC.
-pub fn render_fragment(md: &str) -> String {
-    let mut opts = Options::empty();
-    opts.insert(Options::ENABLE_SMART_PUNCTUATION);
-    let mut out = String::new();
-    html::push_html(&mut out, Parser::new_ext(md.trim(), opts));
-    out
-}
-
-/// Like [`render_fragment`] for a single line: the wrapping `<p>` is dropped so
-/// the result can sit inside a heading, button, or label.
-pub fn render_inline(md: &str) -> String {
-    let html = render_fragment(md);
-    let html = html.trim();
-    match html.strip_prefix("<p>").and_then(|h| h.strip_suffix("</p>")) {
-        Some(inner) if !inner.contains("<p>") => inner.to_string(),
-        _ => html.to_string(),
-    }
-}
-
 fn heading_num(level: HeadingLevel) -> u8 {
     match level {
         HeadingLevel::H1 => 1,

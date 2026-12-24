@@ -4,14 +4,7 @@ mod routes;
 
 use axum::{routing::get, Router};
 use std::{net::SocketAddr, path::PathBuf, sync::Arc};
-use tower_http::{
-    compression::{
-        predicate::{NotForContentType, Predicate},
-        CompressionLayer, DefaultPredicate,
-    },
-    services::ServeDir,
-    trace::TraceLayer,
-};
+use tower_http::{compression::CompressionLayer, services::ServeDir, trace::TraceLayer};
 
 #[tokio::main]
 async fn main() {
@@ -52,16 +45,11 @@ async fn main() {
         .route("/", get(routes::home))
         .route("/writings", get(routes::writings_index))
         .route("/writings/:slug", get(routes::essay))
-        .route("/desire-factory", get(routes::film))
-        .route("/desire-factory/film", get(routes::film_moved))
         .route("/consulting", get(routes::consulting))
         .route("/resume", get(routes::resume))
         .route("/healthz", get(|| async { "ok" }))
         .nest_service("/static", ServeDir::new(root.join("static")))
-        // Video is already compressed, and gzip would break seeking (byte ranges).
-        .layer(CompressionLayer::new().compress_when(
-            DefaultPredicate::new().and(NotForContentType::new("video/")),
-        ))
+        .layer(CompressionLayer::new())
         .layer(TraceLayer::new_for_http())
         .with_state(state);
 
