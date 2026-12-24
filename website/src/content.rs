@@ -428,7 +428,7 @@ mod tests {
             .get_template("film.html")
             .and_then(|t| t.render(minijinja::context! { cfg => cfg, f => film, page => "film" }))
             .expect("film.html renders");
-        for needle in ["<video", "<track kind=\"captions\"", "type=\"video/mp4\"", "noindex"] {
+        for needle in ["<video", "<track kind=\"captions\"", " default />", "type=\"video/mp4\"", "noindex"] {
             assert!(html.contains(needle), "missing {needle}");
         }
         for key in ["video", "poster", "captions"] {
