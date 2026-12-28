@@ -27,7 +27,7 @@ I argue from inference to the best explanation, because all empirical evidence i
 
 ## Desire Factory
 
-For every question, there are at least two more questions: how should we approach answering it? and how should we talk about it? These are modeling questions. We need a model that is stable under current conditions where almost everything about business is changing. So, let's start there.
+For every question, there are at least two more questions: how should we approach answering it? and how should we talk about it? These are modeling questions. We need a model that is stable under current conditions because almost everything about business is changing. So, let's start there.
 
 A great way to model people is the **Desire Factory**. Give a desire to this factory and out the other side you get a world changed. Looking inside this factory we find: heart, head, and hands - the three H's. Our hearts represent our desires, our head represents our cognitive capabilities, and our hands represent our effort & work. Simply put: *want*, *plan*, and *act*. This desire factory makes us all reality transformers, a neat way to see ourselves. If you've written software, this will look familiar: a state, a transformation, and a new state. Here's a formal visual aid:
 
@@ -55,7 +55,7 @@ It's accurate even if somewhat reductive to model people as a machine, a technol
 
 **Transforms human work.** Technology is reducing the time between a desire and the experience of it. This is historically accurate: in the agricultural era the majority of people were farmers. From this we get the rise of property and abundant food. This abundance made room for the beginnings of intellectual work. In the industrial era, factory work gave rise to abundant goods. This created space for knowledge work. Now, in the intelligence era, many will transition into new forms of desire work (e.g., social media influencer, entertainment, e-sports).
 
-**Empowerment.** There are at least two types of power relevent to this essay: (1) ability the obtain desires and (2) ability to control institutions and people. The first can increase while the second remains limited. On the first, some imagine disempowerment, power in the hands of a few, but abundant resources historically have tended toward commoditization and saturation (e.g., electricity). There will likely be power imbalances in the second, but control over this kind of power has historically been unstable.
+**Empowerment.** There are at least two types of power relevant to this essay: (1) ability to obtain desires and (2) ability to control institutions and people. The first can increase while the second remains limited. On the first, some imagine disempowerment, power in the hands of a few, but abundant resources historically have tended toward commoditization and saturation (e.g., electricity). There will likely be power imbalances in the second, but control over this kind of power has historically been unstable.
 
 ## Knowledge Work
 
