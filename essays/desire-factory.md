@@ -17,7 +17,7 @@ What should a software business do about AI? Become a software factory, starting
 
 ## Unfamiliar Familiarity
 
-As a researcher, I spend my days learning esoteric concepts, abstractions, and models in the search for truth. It has become increasingly difficult to discuss my work. One analogy is that my partner and I see the same artwork in different ways. As a creative director, she is an expert in design so she notices things that completely escape my notice. She has more "sight" in that domain than me. Often, I find myself asking her questions - usually I have a satisfying "ah-ha" moment. It's not a dearth of intelligence, but one of background knowledge.
+As a research leader, I spend my days learning esoteric concepts, abstractions, and models in the search for truth. It has become increasingly difficult to discuss my work. One analogy is that my partner and I see the same artwork in different ways. As a creative director, she is an expert in design so she notices things that completely escape my notice. She has more "sight" in that domain than me. Often, I find myself asking her questions - usually I have a satisfying "ah-ha" moment. It's not a dearth of intelligence, but one of background knowledge.
 
 Here, the roles are reversed. My partner was kind enough to discuss some of the ideas in this essay and it became clear: I use familiar words in unfamiliar ways, introduce novel terms, and make argument leaps. It's a gap in shared understanding, not a fault in either of us. If you find something confusing, please reach out.
 
@@ -47,13 +47,13 @@ The reality we create is often not the one we imagined, yet many generations of 
 
 It's accurate even if somewhat reductive to model people as a machine, a technology, and in this case, a Desire Factory. The idea to call this a desire factory came from the way we've built factories to transform our world: farming factories, industrial factories, and now with AI, software factories for digital information. It's clear we've been augmenting ourselves for thousands of years. Slowly or super fast depending on your vantage point, we've been using machines for hard labor and hard thinking. We are a factory that produces factories all to serve our desires - factory inception.
 
-### Implications
+### Model Implications
 
-**Accurate and general.** Any human activity can be modeled using the simple primitives of the desire factory. As automation expands, the model can accommodate that expansion. We'll use this model to develop the software factory proposal.
+**Stable.** The model is accurate yet general enough that any human activity can be modeled using the simple primitives of the desire factory. As automation expands, the model can accommodate that expansion. We'll use this model to develop the software factory proposal.
 
 **Belief dependent.** We see the world as we *believe* it to be, have desires for a future *we believe* will be better, we make plans we *believe* will work, and we work *believing* our execution is correct. Success is often a mixture of desire at the right time, right knowledge, right effort, and course correcting on the right feedback from reality.
 
-**Transforms human work.** Technology is reducing the time between a desire and the experience of it. This is historically accurate: in the agricultural era the majority of people were farmers. From this we get the rise of property and abundant food. This abundance made room for the beginnings of intellectual work. In the industrial era, factory work gave rise to abundant goods. This created space for knowledge work. Now, in the intelligence era, many will transition into new forms of desire work (e.g., social media influencer, entertainment, e-sports).
+**Transforms work.** From manual labor to cognitive labor to desire work, technology is reducing the time between a desire and the experience of it. This is a historically accurate representation: in the agricultural era the majority of people were farmers. From this we get the rise of property and abundant food. This abundance made room for the beginnings of intellectual work. In the industrial era, factory work gave rise to abundant goods. This created space for knowledge work. Now, in the intelligence era, many will transition into new forms of desire work (e.g., social media influencer, entertainment, e-sports).
 
 **Empowerment.** There are at least two types of power relevant to this essay: (1) the ability to obtain what we desire and (2) the ability to produce it. The first can increase while the second stays in the hands of a few. Electricity is an example: most people can use it, but few produce it. Some imagine the first will also be in the hands of a few, but abundant resources historically have tended toward commoditization and saturation. With that said, there will likely be imbalances in production power, but control over this kind of power has historically been unstable.
 
