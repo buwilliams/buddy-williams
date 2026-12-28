@@ -27,7 +27,7 @@ I argue from inference to the best explanation, because all empirical evidence i
 
 ## Desire Factory
 
-For every question, there are at least two more questions: how should we approach answering it? and how should we talk about it? These are modeling questions. So, let's start there.
+For every question, there are at least two more questions: how should we approach answering it? and how should we talk about it? These are modeling questions. We need a model that is stable under current conditions where almost everything about business is changing. So, let's start there.
 
 A great way to model people is the **Desire Factory**. Give a desire to this factory and out the other side you get a world changed. Looking inside this factory we find: heart, head, and hands - the three H's. Our hearts represent our desires, our head represents our cognitive capabilities, and our hands represent our effort & work. Simply put: *want*, *plan*, and *act*. This desire factory makes us all reality transformers, a neat way to see ourselves. If you've written software, this will look familiar: a state, a transformation, and a new state. Here's a formal visual aid:
 
@@ -57,15 +57,15 @@ It's accurate even if somewhat reductive to model people as a machine, a technol
 
 **Empowerment.** Some imagine disempowerment, power in the hands of a few, but abundant resources historically have tended toward commoditization and saturation (e.g., electricity). There will likely be power imbalances, but diffusion is hard to contain so it will likely spread to the whole world.
 
-## Strategic Situation
+## Knowledge Work
 
-As already discussed, technology has transformed hands through machines and factories. Technology is currently transforming heads through artificial general intelligence. While AI is jagged, frontier labs continue to hill climb AI capabilities making these models more intelligent each day. Just a few short years ago (2022), AI models routinely failed at basic arithmetic, but by 2026 solved several millennium prize problems. These are the hardest math problems people have desired to solve, often dedicating their lives to these problems with little to no success.
+As already discussed, technology has transformed hands through machines and factories. Technology is currently transforming heads through artificial general intelligence. While AI is jagged, frontier labs continue to hill climb AI capabilities making these models more intelligent each day. Just a few short years ago (2022), AI models routinely failed at basic arithmetic, but by 2026 solved several millennium prize problems. These are the hardest math problems people have desired to solve, often dedicating their lives to these problems with little to no success. There is no indication that expertise growth stops at math.
 
 So, if technology has transformed our hands, and is transforming our heads, what does this leave us with? Hearts. How many of us desire more time with our aging loved ones? This is one of the many goals of medicine. How many desires are on humanity's list? It seems endless.
 
 My point is we must understand the **strategic situation**. AI is a major change, a change in magnitude, and a societal phase change. To understand that, we have to understand the WHAT (Knowledge Work) and the WHEN (Diffusion).
 
-The WHAT is easy to name: knowledge work. AI increases the resource pool of knowledge work and in many cases will fully replace human knowledge workers. We've seen AIs grow from minutes of competent work to hours, days, and weeks - months and years are next. Many are already feeling this.
+The WHAT is easy to name: AI is commoditizing knowledge work. AI provides knowledge work cheaper, faster, and with greater expertise. We've seen AIs grow from minutes of competent work to hours, days, and weeks - months and years are next. Many are already feeling this.
 
 The WHEN question is harder to answer. In my experience, some business leaders think we have a long time for AI to diffuse. The common belief is people change slowly, it almost doesn't matter to them how capable technology becomes. They argue that people must adopt the technology before it changes the world. But, I think at this point many are seeing the early signs of displacement and believe more is coming, they're just not sure when to expect it or what to do about it.
 
