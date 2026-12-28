@@ -37,6 +37,9 @@ pub struct TocItem {
 pub struct Rendered {
     pub html: String,
     pub toc: Vec<TocItem>,
+    /// Whether the essay contains `$...$` or `$$...$$` math, so the page only
+    /// loads KaTeX when it needs it.
+    pub has_math: bool,
 }
 
 /// Split optional `---`-fenced YAML frontmatter from the top of a markdown file.
@@ -216,9 +219,13 @@ pub fn render(md: &str, ctx: &RewriteCtx) -> Rendered {
     opts.insert(Options::ENABLE_STRIKETHROUGH);
     opts.insert(Options::ENABLE_FOOTNOTES);
     opts.insert(Options::ENABLE_SMART_PUNCTUATION);
+    opts.insert(Options::ENABLE_MATH);
 
     let mut events: Vec<Event> = Parser::new_ext(md, opts).collect();
     let mut toc = Vec::new();
+    let has_math = events
+        .iter()
+        .any(|ev| matches!(ev, Event::InlineMath(_) | Event::DisplayMath(_)));
 
     // Rewrite relative links and images so the GitHub-native source resolves
     // correctly on the site. See `RewriteCtx`.
@@ -270,7 +277,11 @@ pub fn render(md: &str, ctx: &RewriteCtx) -> Rendered {
 
     let mut out = String::new();
     html::push_html(&mut out, events.into_iter());
-    Rendered { html: out, toc }
+    Rendered {
+        html: out,
+        toc,
+        has_math,
+    }
 }
 
 fn heading_num(level: HeadingLevel) -> u8 {
@@ -329,6 +340,18 @@ mod tests {
         assert!(rewrite_link("/writings/layers", &ctx()).is_none());
         // non-markdown relative links are left for image handling / pass-through
         assert!(rewrite_link("notes.txt", &ctx()).is_none());
+    }
+
+    #[test]
+    fn math_is_marked_up_and_prices_are_not() {
+        let math = render("$$\nr_0 \\to r_1\n$$\n\n- $r_0$ is current", &ctx());
+        assert!(math.has_math);
+        assert!(math.html.contains("math math-display"));
+        assert!(math.html.contains("<span class=\"math math-inline\">r_0</span>"));
+
+        let prices = render("It cost $25,850 at first, then $11,570.", &ctx());
+        assert!(!prices.has_math);
+        assert!(prices.html.contains("$25,850 at first, then $11,570."));
     }
 
     #[test]

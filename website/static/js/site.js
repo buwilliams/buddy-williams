@@ -282,3 +282,15 @@
     if (window.innerWidth > 620 && isOpen()) set(false);
   });
 })();
+
+// Typeset essay math. KaTeX is only on the page when the essay has formulas; if
+// it fails to load, the LaTeX source stays readable.
+(function () {
+  if (!window.katex) return;
+  document.querySelectorAll(".markdown .math").forEach(function (el) {
+    window.katex.render(el.textContent, el, {
+      displayMode: el.classList.contains("math-display"),
+      throwOnError: false,
+    });
+  });
+})();

@@ -123,6 +123,8 @@ pub struct SiteConfig {
 pub struct WritingMeta {
     pub slug: String,
     pub title: String,
+    /// Optional line shown under the title; empty when the essay has none.
+    pub subtitle: String,
     pub status: String,
     /// When the essay was first written, `YYYY-MM-DD`.
     pub created: String,
@@ -148,6 +150,8 @@ pub struct WritingMeta {
 #[derive(Debug, Deserialize)]
 struct FrontMatter {
     title: String,
+    #[serde(default)]
+    subtitle: String,
     status: String,
     created: String,
     updated: String,
@@ -231,6 +235,7 @@ fn writing_meta(
         updated: meta.updated,
         slug,
         title: meta.title,
+        subtitle: meta.subtitle,
         status: meta.status,
         blurb: meta.blurb,
         category: category.name.clone(),
@@ -325,6 +330,7 @@ mod tests {
         WritingMeta {
             slug: slug.into(),
             title: slug.into(),
+            subtitle: String::new(),
             status: "Draft".into(),
             created: created.into(),
             updated: created.into(),
@@ -372,6 +378,7 @@ mod tests {
     fn front(created: &str, updated: &str) -> FrontMatter {
         FrontMatter {
             title: "T".into(),
+            subtitle: String::new(),
             status: "Final".into(),
             created: created.into(),
             updated: updated.into(),
