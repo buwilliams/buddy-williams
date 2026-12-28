@@ -127,6 +127,7 @@ pub async fn essay(State(state): State<AppState>, Path(slug): Path<String>) -> R
             meta => meta,
             content => rendered.html,
             toc => rendered.toc,
+            has_math => rendered.has_math,
             prev => prev,
             next => next,
             default_category => &state.cfg.categories[0].name,

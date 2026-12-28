@@ -20,6 +20,7 @@ An essay is published on the site if and only if it begins with a YAML frontmatt
 ```yaml
 ---
 title: "Thinking About Thinking"
+subtitle: "A line under the title"  # optional; most essays have none
 status: "Final"        # Draft | Working | Final
 created: "2026-09-01"  # YYYY-MM-DD when first written; use the 1st if the day is unknown
 updated: "2026-09-26"  # YYYY-MM-DD of the last substantive revision
@@ -40,6 +41,7 @@ When you substantively revise an essay, set `updated` to today. Leave `created` 
 
 - Link other essays with relative paths (`other-essay.md`, `other-essay.md#anchor`), never `/writings/...`. The site rewrites `.md` links, and relative links also work on GitHub.
 - Link images as `../website/static/img/essays/<file>`; the site serves them at `/static/img/essays/<file>`.
+- Write formulas as `$...$` or `$$...$$`; they render on GitHub and on the site.
 - Site tests: `cd website && cargo test`. Every push to `main` that touches `essays/`, `website/`, or the workflow auto-deploys the site, so publishing happens on merge to `main`.
 
 ## How to Assist with Writing

@@ -1,5 +1,8 @@
 {% extends "base.html" %} {% block title %}{{ meta.title }} — {{ cfg.name }}{% endblock %} {% block
-description %}{{ meta.blurb }}{% endblock %} {% block body_class %}reader-body{% endblock %} {% block
+description %}{{ meta.blurb }}{% endblock %} {% block head_extra %}{% if has_math %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+    {% endif %}{% endblock %} {% block body_class %}reader-body{% endblock %} {% block
 content %}
 <main class="reader-shell">
   <article class="reader">
@@ -7,6 +10,7 @@ content %}
     <span class="badge badge-{{ meta.status|lower }}">{{ meta.status }} · {{ meta.date }}{% if meta.updated_label %} · Updated {{ meta.updated_label }}{% endif %}</span>
     {% if meta.category != default_category %}<a class="badge badge-category" href="/writings?category={{ meta.category_slug }}">{{ meta.category }}</a>{% endif %}
     <h1>{{ meta.title }}</h1>
+    {% if meta.subtitle %}<p class="reader-subtitle">{{ meta.subtitle }}</p>{% endif %}
     <p class="reader-blurb">{{ meta.blurb }}</p>
 
     {% if category and category.callout %}
