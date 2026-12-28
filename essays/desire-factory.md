@@ -55,7 +55,7 @@ It's accurate even if somewhat reductive to model people as a machine, a technol
 
 **Transforms human work.** Technology is reducing the time between a desire and the experience of it. This is historically accurate: in the agricultural era the majority of people were farmers. From this we get the rise of property and abundant food. This abundance made room for the beginnings of intellectual work. In the industrial era, factory work gave rise to abundant goods. This created space for knowledge work. Now, in the intelligence era, many will transition into new forms of desire work (e.g., social media influencer, entertainment, e-sports).
 
-**Empowerment.** There are at least two types of power relevant to this essay: (1) ability to obtain desires and (2) ability to control institutions and people. The first can increase while the second remains limited. On the first, some imagine disempowerment, power in the hands of a few, but abundant resources historically have tended toward commoditization and saturation (e.g., electricity). There will likely be power imbalances in the second, but control over this kind of power has historically been unstable.
+**Empowerment.** There are at least two types of power relevant to this essay: (1) ability to obtain what we desire and (2) ability to control institutions and people. The first can increase while only a few people hold the second. On the first, some imagine disempowerment, power in the hands of a few, but abundant resources historically have tended toward commoditization and saturation (e.g., electricity). There will likely be power imbalances in the second, but control over this kind of power has historically been unstable.
 
 ## Knowledge Work
 
